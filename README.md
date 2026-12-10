@@ -18,6 +18,8 @@ The grammar highlights:
 - some names from the standard library, such as `assert`, `each` and `echo` (see [Library names](#library-names))
 
 The list of primitives comes from [NuVoc](https://code.jsoftware.com/wiki/NuVoc).
+It includes a few that only older versions of J have, such as `D.`.
+An inflection that J doesn't have, such as `+::`, stays plain.
 The grammar works in every browser supported by highlight.js, because it avoids regex lookbehind.
 
 ## Library names

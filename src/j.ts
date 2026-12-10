@@ -60,9 +60,9 @@ const ALPHABETIC_VERBS = [
 
 const ALPHABETIC_MODIFIERS = [
   "b.",
-  "d.",
-  "D.",
-  "D:",
+  "d.", // in older versions of J
+  "D.", // in older versions of J
+  "D:", // in older versions of J
   "f.",
   "F.",
   "F..",
@@ -125,8 +125,8 @@ const MODIFIERS = [
   "\\.",
   "]:",
   "^:",
-  "..",
-  ".:",
+  "..", // in older versions of J
+  ".:", // in older versions of J
   ":.",
   "::",
   ";.",
@@ -147,6 +147,63 @@ const MODIFIERS = [
   "`",
   "@",
   "&",
+];
+
+// Graphic verbs, such as + and {::
+const GRAPHIC_VERBS = [
+  "{::",
+  "<.",
+  "<:",
+  ">.",
+  ">:",
+  "+.",
+  "+:",
+  "*.",
+  "*:",
+  "-.",
+  "-:",
+  "%.",
+  "%:",
+  "^.",
+  "$.",
+  "$:",
+  "~.",
+  "~:",
+  "|.",
+  "|:",
+  ",.",
+  ",:",
+  ";:",
+  "#.",
+  "#:",
+  "/:",
+  "\\:",
+  "[:",
+  "{.",
+  "{:",
+  "}.",
+  "}:",
+  '".',
+  '":',
+  "?.",
+  "=",
+  "<",
+  ">",
+  "+",
+  "*",
+  "-",
+  "%",
+  "^",
+  "$",
+  "|",
+  ",",
+  ";",
+  "#",
+  "!",
+  "[",
+  "]",
+  "{",
+  "?",
 ];
 
 const NAME = "[A-Za-z][A-Za-z0-9_]*";
@@ -282,7 +339,14 @@ export default function (hljs: HLJSApi): Language {
 
   const VERB: Mode = {
     scope: "built_in",
-    match: new RegExp(`${GRAPHIC}[.:]*`),
+    match: new RegExp(`(?:${GRAPHIC_VERBS.map(escape).join("|")})(?![.:])`),
+    relevance: 0,
+  };
+
+  // J has no such primitive, so it raises a spelling error. Match the whole
+  // word, so that +:: doesn't become a +: and a stray colon.
+  const INVALID_INFLECTION: Mode = {
+    match: new RegExp(`${GRAPHIC}[.:]+`),
     relevance: 0,
   };
 
@@ -380,6 +444,7 @@ export default function (hljs: HLJSApi): Language {
     COPULA,
     MODIFIER,
     VERB,
+    INVALID_INFLECTION,
     PARENTHESIS,
   ];
 
