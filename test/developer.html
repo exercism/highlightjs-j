@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!--
+  Page for checking the J grammar's highlighting manually. Open it in a
+  browser; no server is needed. Themes come from a CDN, so they need an
+  internet connection.
+
+  It loads highlight.min.js from this folder, a highlight.js browser build that
+  contains a copy of the grammar. After changing src/j.ts, rebuild it:
+
+    bun run prepare
+    git clone --branch 11.11.1 https://github.com/highlightjs/highlight.js.git ../highlight.js
+    mkdir -p ../highlight.js/extra/highlightjs-j/src
+    cp package.json ../highlight.js/extra/highlightjs-j/
+    cp src/j.js ../highlight.js/extra/highlightjs-j/src/
+    (cd ../highlight.js && npm install && node tools/build.js -t browser :common j)
+    cp ../highlight.js/build/highlight.min.js test/highlight.min.js
+
+  Based on tools/developer.html from highlight.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>J grammar review</title>
+  <link id="theme-link" rel="stylesheet">
+  <style>
+    body { margin: 0 auto; max-width: 70rem; padding: 20px; font-family: sans-serif; }
+    h1 { font-size: 1.4em; }
+    h2 { font-size: 1.1em; margin: 1.5em 0 0.5em; }
+    textarea { box-sizing: border-box; display: block; width: 100%; height: 18em; }
+    textarea, pre code, pre output {
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.75em 1.5em; margin: 1em 0; }
+    pre output { display: block; overflow: auto; padding: 1em; background: #f0f0f0; color: #222; }
+    .structure code span {
+      display: inline-block; padding: 2px; margin: 3px 0;
+      border: 1px dashed #777; border-radius: 5px; white-space: pre;
+    }
+    .structure code span::before {
+      content: attr(data-scope); margin-right: 0.5em; padding: 1px 5px;
+      border-radius: 3px; background: #3d6b1f; color: white; font-size: 70%;
+    }
+  </style>
+</head>
+<body>
+  <h1>J grammar review</h1>
+
+  <h2><label for="source">Code</label></h2>
+  <textarea id="source" spellcheck="false">
+NB. Multiple assignment: the names are variables, the quotes punctuation
+'a b'=: 1 2
+' a  b ' =. 1 2
+'`f g'=: +`-
+swap=: {{
+  'left right'=. y
+  right ; left
+}}
+
+NB. Not an assignment: these stay strings
+same=. 'a b' = y
+text=. 'it''s' , 'not names!'
+
+NB. m. is a conjunction and $:: (J 9.8) an adverb, so both are operators
+power=: ^ m. 7
+self=: $::
+
+NB. {{: is { then {: and {{. is { then {. so neither opens a definition
+tails=: {{: y
+heads=: {{ {{. y }}
+
+NB. A {{)n block ends at a }} on its opening line
+inline=: {{)n one }} , {{)n two }}
+
+NB. Otherwise it runs to a line that starts with }}
+block=: {{)n
+a }} b is still text
+  }} and so is this
+}}
+titled=: {{)n text after the opening
+a }} b is still text
+}}
+after=: 1
+
+NB. Numbers
+4.5fq 6fq 3x 1r3 1e_3 2ad90 16b1f _ __ _.
+
+NB. Whatever opens a definition is one keyword, and so is what closes it
+f=: monad define
+  - y
+)
+f=: (4 : 0)"1
+  x + y
+)
+f=: verb def 'x + y'
+f=: 3 : ('- y')
+t=: 0 : 0
+text
+)
+
+NB. Library names: verbs and adverbs match their primitives
+assert 1
+cocurrent 'base'
+obj=: conew 'shape'
+lines=: (,&LF) each 'a';'b'
+NB. A name being assigned is plain, but one defined as a function is a title
+each=: 3
+every=: {{ y }}
+require 'files'
+echo fread 'in.txt'
+(fputs 'a') fwrite 'out.txt'
+NB. Characters are plain, because they are mostly joined to strings
+text=: 'one',LF,'two',CRLF
+NB. Often reassigned, so left plain
+deb quote 'a'
+
+NB. Locales: _loc_ names a locale, __ is base and __obj is a variable holding one
+someverb_locale_ y
+some_verb_locale_ y
+load__ 'script.ijs'
+someverb__obj y
+c__b__a
+f_z_=: {{ y }}
+f__obj=: {{ y }}
+
+NB. Explicit definition with control words
+sign=: 3 : 0
+  if. y < 0 do. _1
+  elseif. y = 0 do. 0
+  else. 1 end.
+)
+mean=: +/ % #
+
+NB. On hold: code inside a quoted definition is a plain string
+negate=: 3 : '- y'
+</textarea>
+
+  <div class="controls">
+    <label>Language:
+      <select id="language"><option value="">(Auto)</option></select>
+    </label>
+    <label>Theme:
+      <select id="theme">
+        <option>default</option>
+        <option>github</option>
+        <option>github-dark</option>
+        <option>hybrid</option>
+        <option>atom-one-light</option>
+        <option>atom-one-dark</option>
+        <option>monokai</option>
+        <option>vs</option>
+        <option>vs2015</option>
+        <option>stackoverflow-light</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="structure"> Show scopes</label>
+    <label>Open a J file: <input type="file" id="file" accept=".ijs,.txt"></label>
+  </div>
+
+  <h2>Rendered (<span id="stats"></span>)</h2>
+  <pre id="rendered"><code class="hljs"></code></pre>
+
+  <h2>Markup</h2>
+  <pre><output id="markup"></output></pre>
+
+  <script src="highlight.min.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const rendered = $("rendered").firstElementChild;
+
+    // Show errors in the grammar instead of falling back to plain text
+    hljs.debugMode();
+
+    for (const name of hljs.listLanguages().sort()) $("language").add(new Option(name));
+    $("language").value = "j";
+
+    function update() {
+      const language = $("language").value;
+      const start = performance.now();
+      const result = language
+        ? hljs.highlight($("source").value, { language, ignoreIllegals: true })
+        : hljs.highlightAuto($("source").value);
+      const ms = (performance.now() - start).toFixed(1);
+
+      rendered.innerHTML = result.value;
+      for (const span of rendered.querySelectorAll("span"))
+        span.dataset.scope = span.className.replace("hljs-", "");
+      $("markup").textContent = result.value;
+
+      let stats = `${ms} ms, ${result.language}: relevance ${result.relevance}`;
+      if (result.secondBest)
+        stats += `, ${result.secondBest.language}: ${result.secondBest.relevance}`;
+      $("stats").textContent = stats;
+    }
+
+    function setTheme() {
+      $("theme-link").href =
+        `https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/${$("theme").value}.min.css`;
+    }
+
+    $("source").addEventListener("input", update);
+    $("language").addEventListener("change", update);
+    $("theme").addEventListener("change", setTheme);
+    $("structure").addEventListener("change", (e) =>
+      $("rendered").classList.toggle("structure", e.target.checked));
+    $("file").addEventListener("change", async (e) => {
+      const [file] = e.target.files;
+      if (!file) return;
+      $("source").value = await file.text();
+      update();
+    });
+
+    setTheme();
+    update();
+  </script>
+</body>
+</html>
