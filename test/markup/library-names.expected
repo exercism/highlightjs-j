@@ -16,5 +16,15 @@ deb quote nl y
 <span class="hljs-built_in">fgets</span> <span class="hljs-built_in">fputs</span> <span class="hljs-string">&#x27;text&#x27;</span>
 <span class="hljs-built_in">coreset</span> <span class="hljs-string">&#x27;&#x27;</span>
 <span class="hljs-built_in">cofullname</span> <span class="hljs-string">&#x27;name&#x27;</span>
+each<span class="hljs-operator">=:</span> <span class="hljs-number">3</span>
+TAB <span class="hljs-operator">=.</span> <span class="hljs-number">9</span> <span class="hljs-built_in">{</span> <span class="hljs-literal">a.</span>
+<span class="hljs-title function_">assert</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">{{</span> <span class="hljs-variable language_">y</span> <span class="hljs-keyword">}}</span>
+define<span class="hljs-operator">=:</span> <span class="hljs-number">3</span>
+monad<span class="hljs-operator">=:</span> <span class="hljs-number">4</span>
 x monad y
 LF_mine_
+<span class="hljs-title function_">f</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">3 : 0</span>
+  LF<span class="hljs-operator">=.</span> <span class="hljs-number">10</span>
+  <span class="hljs-variable language_">y</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">x</span>
+<span class="hljs-keyword">)</span>
+Note<span class="hljs-operator">=:</span> <span class="hljs-number">5</span>

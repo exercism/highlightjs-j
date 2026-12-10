@@ -284,7 +284,7 @@ export default function (hljs: HLJSApi): Language {
 
   const CODE_BLOCK_START = regex.either(
     regex.concat(CODE_KIND, BLOCK_OPENER),
-    /define\b/
+    /define\b(?![ \t]*=[.:])/
   );
 
   // The opener of a definition held in a string, which stays a string
@@ -317,12 +317,24 @@ export default function (hljs: HLJSApi): Language {
     scope: { 1: "title.function", 3: "operator" },
   };
 
+  // A name being assigned is the program's own, even if the standard library
+  // has one with the same spelling. Arguments and operands keep their colour.
+  const ASSIGNED_NAME: Mode = {
+    match: regex.concat(
+      /(?![xyuvmn][ \t]*=)/,
+      new RegExp(NAME),
+      /(?=[ \t]*=[.:](?![.:]))/
+    ),
+    relevance: 0,
+  };
+
   const CODE: Mode[] = [
     COMMENT,
     MULTIPLE_ASSIGNMENT,
     STRING,
     NOUN_DIRECT_DEFINITION,
     DEFINITION,
+    ASSIGNED_NAME,
     STRING_DEFINITION_START,
     LABEL,
     CONSTANT_VERB,

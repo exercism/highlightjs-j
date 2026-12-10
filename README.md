@@ -43,6 +43,8 @@ The grammar highlights the ones below because J programs use them like primitive
 The characters `CR`, `LF`, `CRLF`, `TAB`, `FF`, `DEL` and `EAV` are plain.
 They are mostly joined to strings, as in `'text',LF`, where another colour is distracting.
 
+A name is plain where a program assigns to it, as in `each=: 3`, unless the program defines it as a function.
+
 Two other groups of library names are highlighted only where they affect how the next lines are read:
 
 - `monad`, `dyad`, `verb`, `adverb`, `conjunction` and `noun` are highlighted with `define` or `def`, as part of a definition's opener.
@@ -56,7 +58,7 @@ Two other groups of library names are highlighted only where they affect how the
   The grammar marks a name as a function's name if an explicit or direct definition is assigned to it.
   Other names, such as a tacit verb in `mean=: +/ % #`, stay plain.
 - An explicit definition such as `3 : 0` inside a direct definition is highlighted as ordinary code, and its closing `)` as a parenthesis.
-- Names from the standard library keep their colour if a program defines its own name with the same spelling.
+- Names from the standard library aren't reserved. A name such as `each` is plain where a program assigns to it, but keeps its colour where the program uses it later.
 
 ## Installation
 

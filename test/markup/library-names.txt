@@ -16,5 +16,15 @@ smoutput freads 'in.txt'
 fgets fputs 'text'
 coreset ''
 cofullname 'name'
+each=: 3
+TAB =. 9 { a.
+assert=: {{ y }}
+define=: 3
+monad=: 4
 x monad y
 LF_mine_
+f=: 3 : 0
+  LF=. 10
+  y=. x
+)
+Note=: 5
