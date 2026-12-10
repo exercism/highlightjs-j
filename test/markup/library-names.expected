@@ -22,7 +22,7 @@ TAB <span class="hljs-operator">=.</span> <span class="hljs-number">9</span> <sp
 define<span class="hljs-operator">=:</span> <span class="hljs-number">3</span>
 monad<span class="hljs-operator">=:</span> <span class="hljs-number">4</span>
 x monad y
-LF_mine_
+LF<span class="hljs-symbol">_mine_</span>
 <span class="hljs-title function_">f</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">3 : 0</span>
   LF<span class="hljs-operator">=.</span> <span class="hljs-number">10</span>
   <span class="hljs-variable language_">y</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">x</span>

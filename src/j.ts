@@ -147,6 +147,13 @@ const MODIFIERS = [
 ];
 
 const NAME = "[A-Za-z][A-Za-z0-9_]*";
+
+// A name can end with the locale it is in: `f_loc_` is f in the locale loc,
+// `f__` is f in the locale base, and `f__obj` is f in the locale that the
+// variable obj holds. Only the last part of `a_b_loc_` is a locale.
+const SIMPLE_NAME = "[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)*";
+const DIRECT_LOCALE = "_(?:[A-Za-z0-9]+)?_";
+const INDIRECT_LOCALE = `(?:__${SIMPLE_NAME})+`;
 const GRAPHIC = "[=<>+*\\-%^$~|,;#!/\\\\\\[\\]{}\"`@&?.:]";
 
 // `3 : 0`, `monad define` and `verb def 0` open a definition that runs to a
@@ -298,7 +305,9 @@ export default function (hljs: HLJSApi): Language {
   // conjunction. `name=: +/ % #` could be any of them, so its name stays plain.
   const DEFINITION: Mode = {
     match: [
-      new RegExp(NAME),
+      new RegExp(`${SIMPLE_NAME}?`),
+      new RegExp(`(?:${DIRECT_LOCALE})?`),
+      new RegExp(`(?:${INDIRECT_LOCALE})?`),
       /[ \t]*/,
       regex.concat(
         /=[.:]/,
@@ -314,7 +323,32 @@ export default function (hljs: HLJSApi): Language {
         )
       ),
     ],
-    scope: { 1: "title.function", 3: "operator" },
+    scope: {
+      1: "title.function",
+      2: "symbol",
+      3: "variable",
+      5: "operator",
+    },
+  };
+
+  const NAME_IN_LOCALE: Mode = {
+    variants: [
+      {
+        match: [
+          new RegExp(SIMPLE_NAME),
+          new RegExp(`${DIRECT_LOCALE}(?![\\w.:])`),
+        ],
+        scope: { 2: "symbol" },
+      },
+      {
+        match: [
+          new RegExp(SIMPLE_NAME),
+          new RegExp(`${INDIRECT_LOCALE}(?![\\w.:])`),
+        ],
+        scope: { 2: "variable" },
+      },
+    ],
+    relevance: 0,
   };
 
   // A name being assigned is the program's own, even if the standard library
@@ -334,6 +368,7 @@ export default function (hljs: HLJSApi): Language {
     STRING,
     NOUN_DIRECT_DEFINITION,
     DEFINITION,
+    NAME_IN_LOCALE,
     ASSIGNED_NAME,
     STRING_DEFINITION_START,
     LABEL,

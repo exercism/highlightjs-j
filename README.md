@@ -12,6 +12,7 @@ The grammar highlights:
 - explicit definitions (`3 : 0`, `monad define` and others) and direct definitions (`{{ ... }}`), with `x`, `y`, `u`, `v`, `m` and `n` inside them
 - whatever opens a definition (`3 : 0`, `monad define`, `verb def`, `{{`, `0 : 0` and others) and the `)` or `}}` that closes it, as one `keyword`
 - the names in a multiple assignment, such as `'a b'=: 1 2`
+- the locale in a name: `_loc_` in `name_loc_` and the `__` of `name__` (`symbol`), and `__obj` in `name__obj`, where `obj` is a variable that holds a locale (`variable`)
 - the name in `name=: {{ ... }}`, `name=: 3 : 0` and `name=: monad define`
 - noun definitions (`0 : 0`, `noun define` and `{{)n ... }}`) as text
 - some names from the standard library, such as `assert`, `each` and `echo` (see [Library names](#library-names))
