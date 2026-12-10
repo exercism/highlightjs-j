@@ -1,0 +1,36 @@
+<span class="hljs-title function_">square</span><span class="hljs-operator">=:</span> <span class="hljs-number">3</span> <span class="hljs-operator">:</span> <span class="hljs-number">0</span>
+  <span class="hljs-variable language_">y</span> <span class="hljs-built_in">*</span> <span class="hljs-variable language_">y</span>
+<span class="hljs-punctuation">)</span>
+
+<span class="hljs-title function_">add</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">dyad</span> <span class="hljs-keyword">define</span>
+  <span class="hljs-variable language_">x</span> <span class="hljs-built_in">+</span> <span class="hljs-variable language_">y</span>
+<span class="hljs-punctuation">)</span>
+
+<span class="hljs-title function_">both</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">verb</span> <span class="hljs-keyword">define</span>
+  <span class="hljs-built_in">-</span> <span class="hljs-variable language_">y</span>
+<span class="hljs-operator">:</span>
+  <span class="hljs-variable language_">x</span> <span class="hljs-built_in">-</span> <span class="hljs-variable language_">y</span>
+<span class="hljs-punctuation">)</span>
+
+<span class="hljs-title function_">twice</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">adverb</span> <span class="hljs-keyword">define</span>
+  <span class="hljs-variable language_">u</span> <span class="hljs-variable language_">u</span> <span class="hljs-variable language_">y</span>
+<span class="hljs-punctuation">)</span>
+
+<span class="hljs-title function_">atop</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">conjunction</span> <span class="hljs-keyword">define</span>
+  <span class="hljs-variable language_">u</span> <span class="hljs-variable language_">v</span> <span class="hljs-variable language_">y</span>
+<span class="hljs-punctuation">)</span>
+
+<span class="hljs-title function_">double</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">monad</span> <span class="hljs-keyword">define</span> <span class="hljs-comment">NB. a comment after define</span>
+  <span class="hljs-number">2</span> <span class="hljs-built_in">*</span> <span class="hljs-variable language_">y</span>
+<span class="hljs-punctuation">)</span>
+
+<span class="hljs-title function_">plus</span><span class="hljs-operator">=:</span> <span class="hljs-number">4</span> <span class="hljs-operator">:</span> <span class="hljs-string">&#x27;x + y&#x27;</span>
+<span class="hljs-title function_">each_twice</span><span class="hljs-operator">=:</span> <span class="hljs-number">1</span> <span class="hljs-operator">:</span> <span class="hljs-string">&#x27;u u y&#x27;</span>
+<span class="hljs-title function_">negate</span><span class="hljs-operator">=:</span> <span class="hljs-number">13</span> <span class="hljs-operator">:</span> <span class="hljs-string">&#x27;- y&#x27;</span>
+
+  <span class="hljs-title function_">indented</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">monad</span> <span class="hljs-keyword">define</span>
+    <span class="hljs-variable language_">y</span>
+<span class="hljs-punctuation">  )</span>
+
+  <span class="hljs-punctuation">(</span>y<span class="hljs-punctuation">)</span>
+x <span class="hljs-built_in">+</span> y

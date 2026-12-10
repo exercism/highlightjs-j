@@ -1,0 +1,9 @@
+a<span class="hljs-operator">=:</span> <span class="hljs-number">0</span> <span class="hljs-number">1</span> <span class="hljs-number">42</span> <span class="hljs-number">3.14</span> <span class="hljs-number">0.5</span>
+b<span class="hljs-operator">=:</span> <span class="hljs-number">_1</span> <span class="hljs-number">_2.5</span> <span class="hljs-number">_0.1</span>
+c<span class="hljs-operator">=:</span> <span class="hljs-number">_</span> <span class="hljs-number">__</span> <span class="hljs-number">_.</span>
+d<span class="hljs-operator">=:</span> <span class="hljs-number">1e3</span> <span class="hljs-number">1e_3</span> <span class="hljs-number">2.5E2</span>
+e<span class="hljs-operator">=:</span> <span class="hljs-number">1j2</span> <span class="hljs-number">3j_4</span> <span class="hljs-number">1ad90</span> <span class="hljs-number">1ar1</span>
+f<span class="hljs-operator">=:</span> <span class="hljs-number">1r3</span> <span class="hljs-number">2p1</span> <span class="hljs-number">1x1</span> <span class="hljs-number">123x</span>
+g<span class="hljs-operator">=:</span> <span class="hljs-number">16bff</span> <span class="hljs-number">2b1010</span> <span class="hljs-number">_16b7f</span>
+h<span class="hljs-operator">=:</span> <span class="hljs-built_in">0:</span> <span class="hljs-built_in">1:</span> <span class="hljs-built_in">_1:</span> <span class="hljs-built_in">9:</span> <span class="hljs-built_in">_:</span> <span class="hljs-built_in">__:</span>
+i<span class="hljs-operator">=:</span> <span class="hljs-built_in">i.</span><span class="hljs-number">0</span> <span class="hljs-number">1</span><span class="hljs-built_in">{.</span>y <span class="hljs-number">2</span><span class="hljs-built_in">}.</span>x

@@ -1,0 +1,10 @@
+<span class="hljs-comment">NB. A comment on its own line</span>
+x<span class="hljs-operator">=:</span> <span class="hljs-number">1</span> <span class="hljs-comment">NB. a comment after code</span>
+y<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;NB. not a comment&#x27;</span> <span class="hljs-comment">NB. but this is</span>
+z<span class="hljs-operator">=:</span> xNB. <span class="hljs-built_in">+</span> <span class="hljs-number">1</span>
+<span class="hljs-comment">NB.</span>
+<span class="hljs-comment">Note &#x27;A note&#x27;
+Everything up to a line holding only ) is a comment,
+including &#x27;quotes&#x27;, NB. and ) inside a line.
+)</span>
+w<span class="hljs-operator">=:</span> <span class="hljs-number">2</span>

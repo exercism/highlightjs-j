@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>J playground</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  </head>
+  <body>
+    <pre><code class="language-j">mean=: +/ % #
+a=: = &lt; &lt;. &lt;: &gt; &gt;. &gt;: + +. +: * *. *: - -. -: % %. %: ^ ^. $ $. $: ~. ~: | |. |: , ,. ,: ; ;: # #. #: ! /: \: [ [: ] { {. {: {:: }. }: ". ": ? ?.
+b=: ~ / /. /.. \ \. } ^: . .. .: : :. :: ;. !. !: [. ]. ]: " ` `: @ @. @: &amp; &amp;. &amp;: &amp;.:
+c=: A. C. e. E. i. i: I. j. L. o. p. p.. p: q: r. s: T. u: x: Z:
+d=: b. d. D. D: f. F. F.. F.: F: F:. F:: H. L: M. S: t.
+e=: a. a:
+f=: +/ . * ~:/ . *
+g=: &lt;;._1 (&lt;"1) 3!:12 0&amp;{ (+:@+)"0 1
+x=. 1
+x =: 2
+
+square=: 3 : 0
+  y * y
+)
+
+add=: dyad define
+  x + y
+)
+
+both=: verb define
+  - y
+:
+  x - y
+)
+
+twice=: adverb define
+  u u y
+)
+
+atop=: conjunction define
+  u v y
+)
+
+double=: monad define NB. a comment after define
+  2 * y
+)
+
+plus=: 4 : 'x + y'
+each_twice=: 1 : 'u u y'
+negate=: 13 : '- y'
+
+  indented=: monad define
+    y
+  )
+
+  (y)
+x + y
+
+square=: {{ y * y }}
+add=: {{ x + y }}
+twice=: {{ u u y }}
+atop=: {{ u v y }}
+outer=: {{ {{ y + 1 }} y }}
+monadic=: {{)m
+  y
+}}
+dyadic=: {{)d
+  x , y
+}}
+verbs=: {{)v y }}
+adverbs=: {{)a u/ }}
+conjunctions=: {{)c u@v }}
+applied=: {{ y + 1 }} 3
+first=: {{ 0 { y }} {.@]
+x=: {{ x + y }}
+amend=: 1 (0)} y
+
+text=: 0 : 0
+Everything here is text: 'quotes', NB. comments, if. and {{ }}.
+  Indented lines too.
+)
+
+empty=: 0 : 0
+)
+
+lines=: noun define
+one
+two
+)
+
+0 : 0 NB. text that nobody names
+  Usage notes
+)
+after=: 1
+
+check=: {{
+  if. y &lt; 0 do.
+    _1
+  elseif. y = 0 do.
+    0
+  else.
+    1
+  end.
+}}
+loop=: 3 : 0
+  for_i. i. y do.
+    if. i &gt; 5 do. break. end.
+    continue.
+  end.
+  for. y do. echo 'tick' end.
+  while. y &gt; 0 do. y=. &lt;: y end.
+  whilst. 0 do. end.
+  select. y
+  case. 1 do. 'one'
+  fcase. 2 do.
+  case. 3;4 do. 'few'
+  end.
+  try. 1 % 0 catch. 0 catchd. 1 catcht. 2 end.
+  goto_done.
+  label_done.
+  assert. y &gt;: 0
+  throw.
+  return.
+)
+
+a=: 0 1 42 3.14 0.5
+b=: _1 _2.5 _0.1
+c=: _ __ _.
+d=: 1e3 1e_3 2.5E2
+e=: 1j2 3j_4 1ad90 1ar1
+f=: 1r3 2p1 1x1 123x
+g=: 16bff 2b1010 _16b7f
+h=: 0: 1: _1: 9: _: __:
+i=: i.0 1{.y 2}.x
+
+a=: 'Hello, World!'
+b=: 'It''s a doubled quote'
+c=: ''
+d=: 'NB. =: {{ }} if. do.'
+e=: 'one';'two';'three'
+f=: 'unterminated
+g=: 1
+h=: {{)nA noun on one line}}
+i=: {{)n
+A noun over
+several lines
+}}
+j=: 'x' , {{)nText}} , 'y'
+
+NB. A comment on its own line
+x=: 1 NB. a comment after code
+y=: 'NB. not a comment' NB. but this is
+z=: xNB. + 1
+NB.
+Note 'A note'
+Everything up to a line holding only ) is a comment,
+including 'quotes', NB. and ) inside a line.
+)
+w=: 2
+</code></pre>
+    <script type="module">
+      import hljsDefineJ from "./src/j.ts";
+      hljs.registerLanguage("j", hljsDefineJ);
+      hljs.highlightAll();
+    </script>
+  </body>
+</html>

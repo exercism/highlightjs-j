@@ -1,0 +1,13 @@
+a=: 'Hello, World!'
+b=: 'It''s a doubled quote'
+c=: ''
+d=: 'NB. =: {{ }} if. do.'
+e=: 'one';'two';'three'
+f=: 'unterminated
+g=: 1
+h=: {{)nA noun on one line}}
+i=: {{)n
+A noun over
+several lines
+}}
+j=: 'x' , {{)nText}} , 'y'
