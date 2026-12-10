@@ -4,8 +4,8 @@
 obj<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;x&#x27;</span> <span class="hljs-built_in">conew</span> <span class="hljs-string">&#x27;robot&#x27;</span>
 name__obj
 name_robot_
-<span class="hljs-built_in">LF</span> <span class="hljs-built_in">,</span> <span class="hljs-built_in">CR</span> <span class="hljs-built_in">,</span> <span class="hljs-built_in">TAB</span>
-<span class="hljs-built_in">echo</span> <span class="hljs-built_in">each</span> <span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">3</span>
+LF <span class="hljs-built_in">,</span> CR <span class="hljs-built_in">,</span> TAB
+<span class="hljs-built_in">echo</span> <span class="hljs-operator">each</span> <span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">3</span>
 <span class="hljs-built_in">smoutput</span> <span class="hljs-string">&#x27;x&#x27;</span>
 <span class="hljs-built_in">assert</span> <span class="hljs-number">1</span> <span class="hljs-built_in">=</span> <span class="hljs-number">1</span>
 <span class="hljs-punctuation">&#x27;</span><span class="hljs-variable">a</span> <span class="hljs-variable">b</span><span class="hljs-punctuation">&#x27;</span><span class="hljs-operator">=:</span> <span class="hljs-number">1</span> <span class="hljs-number">2</span>

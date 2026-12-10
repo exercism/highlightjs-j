@@ -1,0 +1,20 @@
+<span class="hljs-built_in">assert</span> <span class="hljs-number">1</span>
+<span class="hljs-built_in">coclass</span> <span class="hljs-string">&#x27;shape&#x27;</span>
+<span class="hljs-built_in">cocurrent</span> <span class="hljs-string">&#x27;base&#x27;</span>
+<span class="hljs-built_in">coinsert</span> <span class="hljs-string">&#x27;parent&#x27;</span>
+obj<span class="hljs-operator">=:</span> <span class="hljs-built_in">conew</span> <span class="hljs-string">&#x27;shape&#x27;</span>
+text<span class="hljs-operator">=:</span> a <span class="hljs-built_in">,</span> CRLF <span class="hljs-built_in">,</span> LF <span class="hljs-built_in">,</span> CR <span class="hljs-built_in">,</span> TAB <span class="hljs-built_in">,</span> FF <span class="hljs-built_in">,</span> DEL <span class="hljs-built_in">,</span> EAV
+f <span class="hljs-operator">each</span> y
+f <span class="hljs-operator">every</span> y
+deb quote nl y
+<span class="hljs-built_in">require</span> <span class="hljs-string">&#x27;files&#x27;</span>
+<span class="hljs-built_in">load</span> <span class="hljs-string">&#x27;script.ijs&#x27;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-built_in">fread</span> <span class="hljs-string">&#x27;in.txt&#x27;</span>
+<span class="hljs-built_in">smoutput</span> <span class="hljs-built_in">freads</span> <span class="hljs-string">&#x27;in.txt&#x27;</span>
+<span class="hljs-string">&#x27;text&#x27;</span> <span class="hljs-built_in">fwrite</span> <span class="hljs-string">&#x27;out.txt&#x27;</span>
+<span class="hljs-string">&#x27;text&#x27;</span> <span class="hljs-built_in">fwrites</span> <span class="hljs-string">&#x27;out.txt&#x27;</span>
+<span class="hljs-built_in">fgets</span> <span class="hljs-built_in">fputs</span> <span class="hljs-string">&#x27;text&#x27;</span>
+<span class="hljs-built_in">coreset</span> <span class="hljs-string">&#x27;&#x27;</span>
+<span class="hljs-built_in">cofullname</span> <span class="hljs-string">&#x27;name&#x27;</span>
+x monad y
+LF_mine_

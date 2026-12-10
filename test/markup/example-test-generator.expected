@@ -15,11 +15,11 @@
 </span><span class="hljs-keyword">)</span>
 
 <span class="hljs-title function_">main</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">monad define</span>
-  slug<span class="hljs-operator">=:</span> <span class="hljs-built_in">&gt;</span> <span class="hljs-number">_1</span> <span class="hljs-built_in">{</span> <span class="hljs-built_in">ARGV</span>
+  slug<span class="hljs-operator">=:</span> <span class="hljs-built_in">&gt;</span> <span class="hljs-number">_1</span> <span class="hljs-built_in">{</span> ARGV
   c<span class="hljs-operator">=:</span> slug <span class="hljs-built_in">conew</span> <span class="hljs-string">&#x27;testwriter&#x27;</span>
   path<span class="hljs-operator">=:</span> <span class="hljs-built_in">&lt;</span> <span class="hljs-string">&#x27;exercises/practice/&#x27;</span><span class="hljs-built_in">,</span> slug <span class="hljs-built_in">,</span> <span class="hljs-string">&#x27;/test.ijs&#x27;</span>
   tests__c <span class="hljs-number">1</span><span class="hljs-operator">!:</span><span class="hljs-number">2</span> path
-  <span class="hljs-built_in">exit</span> <span class="hljs-number">0</span>
+  exit <span class="hljs-number">0</span>
 <span class="hljs-keyword">)</span>
 
 

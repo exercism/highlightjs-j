@@ -77,64 +77,39 @@ const ALPHABETIC_MODIFIERS = [
 
 const ALPHABETIC_NOUNS = ["a.", "a:"];
 
-// Common names from the standard library, which every J session loads
-const STANDARD_LIBRARY = [
-  "ARGV",
-  "CR",
-  "CRLF",
-  "EAV",
-  "EMPTY",
-  "JVERSION",
-  "LF",
-  "TAB",
+// Names from the standard library are ordinary names that a program can
+// reassign, so only a chosen few are here. The README explains each one, so
+// keep its "Library names" section in step with these lists.
+const LIBRARY_VERBS = [
+  // Checking, output and loading scripts
   "assert",
-  "boxopen",
-  "boxxopen",
+  "echo",
+  "load",
+  "require",
+  "smoutput",
+  // Locales
   "coclass",
   "cocreate",
   "cocurrent",
   "codestroy",
   "coerase",
+  "cofullname",
   "coinsert",
+  "coname",
   "conew",
-  "cutLF",
-  "cutopen",
-  "datatype",
-  "deb",
-  "dlb",
-  "dltb",
-  "dtb",
-  "each",
-  "echo",
-  "every",
-  "exit",
-  "fappend",
-  "fexist",
+  "conl",
+  "copath",
+  "coreset",
+  // Files
+  "fgets",
+  "fputs",
   "fread",
   "freads",
   "fwrite",
-  "joinstring",
-  "leaf",
-  "load",
-  "loadd",
-  "nameclass",
-  "namelist",
-  "nl",
-  "quote",
-  "require",
-  "rplc",
-  "rxall",
-  "rxeq",
-  "rxfirst",
-  "rxmatch",
-  "rxmatches",
-  "rxrplc",
-  "smoutput",
-  "splitstring",
-  "stringreplace",
-  "tolower",
-  "toupper",
+  "fwrites",
 ];
+
+const LIBRARY_ADVERBS = ["each", "every"];
 
 // Graphic adverbs and conjunctions, such as / in +/ and @: in f@:g
 const MODIFIERS = [
@@ -191,11 +166,14 @@ function escape(text: string): string {
 export default function (hljs: HLJSApi): Language {
   const regex = hljs.regex;
 
+  // Other languages use these names too, so they don't count in detection
+  const library = (names: string[]) => names.map((name) => `${name}|0`);
+
   const keywords = (extra: Record<string, string[]> = {}) => ({
     $pattern: /[A-Za-z][A-Za-z0-9_]*[.:]*/,
     keyword: CONTROL_WORDS,
-    built_in: [...ALPHABETIC_VERBS, ...STANDARD_LIBRARY.map((n) => `${n}|0`)],
-    operator: ALPHABETIC_MODIFIERS,
+    built_in: [...ALPHABETIC_VERBS, ...library(LIBRARY_VERBS)],
+    operator: [...ALPHABETIC_MODIFIERS, ...library(LIBRARY_ADVERBS)],
     literal: ALPHABETIC_NOUNS,
     ...extra,
   });

@@ -14,10 +14,41 @@ The grammar highlights:
 - the names in a multiple assignment, such as `'a b'=: 1 2`
 - the name in `name=: {{ ... }}`, `name=: 3 : 0` and `name=: monad define`
 - noun definitions (`0 : 0`, `noun define` and `{{)n ... }}`) as text
-- common names from the standard library, such as `echo`, `each`, `require` and `LF`
+- some names from the standard library, such as `assert`, `each` and `echo` (see [Library names](#library-names))
 
 The list of primitives comes from [NuVoc](https://code.jsoftware.com/wiki/NuVoc).
 The grammar works in every browser supported by highlight.js, because it avoids regex lookbehind.
+
+## Library names
+
+J has no reserved words apart from its primitives and control words.
+Names such as `each` and `echo` are ordinary definitions that a program can reassign.
+The grammar highlights the ones below because J programs use them like primitives, and each one has the same scope as the primitives of its kind.
+
+| Names | Scope | Meaning |
+| --- | --- | --- |
+| `each`, `every` | `operator` | The adverbs `&.>` and `&>`, which apply a verb inside each box |
+| `assert` | `built_in` | Signals an error if its argument contains a 0 |
+| `echo`, `smoutput` | `built_in` | Print a value |
+| `load`, `require` | `built_in` | Run a script; `require` skips one that is already loaded |
+| `fread`, `fwrite` | `built_in` | Read and write a file as it is |
+| `freads`, `fwrites` | `built_in` | Read and write a file as text, converting line endings |
+| `fgets`, `fputs` | `built_in` | The line ending conversions that `freads` and `fwrites` use; they don't read or write files |
+| `coclass`, `cocurrent` | `built_in` | Switch to a locale |
+| `cocreate`, `conew` | `built_in` | Create a locale, or an object of a class |
+| `codestroy`, `coerase`, `coreset` | `built_in` | Erase the current locale, the given locales, or all numbered locales |
+| `coinsert`, `copath` | `built_in` | Add to a locale's search path, or read and set it |
+| `coname`, `conl`, `cofullname` | `built_in` | Give the current locale's name, list locales, or add the current locale to a name |
+
+The characters `CR`, `LF`, `CRLF`, `TAB`, `FF`, `DEL` and `EAV` are plain.
+They are mostly joined to strings, as in `'text',LF`, where another colour is distracting.
+
+Two other groups of library names are highlighted only where they affect how the next lines are read:
+
+- `monad`, `dyad`, `verb`, `adverb`, `conjunction` and `noun` are highlighted with `define` or `def`, as part of a definition's opener.
+  On their own they are plain.
+- `Note` at the start of a line makes a comment, because it discards its text.
+  `0 : 0` makes a string, because it returns its text.
 
 ## Known limits
 
