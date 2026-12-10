@@ -34,6 +34,7 @@ const CONTROL_WORDS = [
 
 const ALPHABETIC_VERBS = [
   "A.",
+  "c.",
   "C.",
   "e.",
   "E.",
@@ -50,7 +51,9 @@ const ALPHABETIC_VERBS = [
   "r.",
   "s:",
   "T.",
+  "u.",
   "u:",
+  "v.",
   "x:",
   "Z:",
 ];
