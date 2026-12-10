@@ -1,0 +1,30 @@
+f=: monad define
+  y
+)
+f=: 3 define
+  y
+)
+f=: verb def 0
+  y
+)
+f=: 3 : 0
+  y
+)
+(4 : 0)"1
+  x + y
+)
+f=: verb def 'x + y'
+f=: monad def ''
+f=: 3 : ('- y')
+f=: 1 :'u y'
+t=: 0 : 0
+text
+)
+t=: 0 define
+text
+)
+t=: noun def 'text'
+f=: {{)d x + y }}
+t=: {{)n text }}
+verb=: 3
+def0=: 10 : y

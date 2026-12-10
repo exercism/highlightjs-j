@@ -5,9 +5,9 @@ d<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;NB. =: {{
 e<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;one&#x27;</span><span class="hljs-built_in">;</span><span class="hljs-string">&#x27;two&#x27;</span><span class="hljs-built_in">;</span><span class="hljs-string">&#x27;three&#x27;</span>
 f<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;unterminated</span>
 g<span class="hljs-operator">=:</span> <span class="hljs-number">1</span>
-h<span class="hljs-operator">=:</span> <span class="hljs-string">{{)nA noun on one line}}</span>
-i<span class="hljs-operator">=:</span> <span class="hljs-string">{{)n
+h<span class="hljs-operator">=:</span> <span class="hljs-string"><span class="hljs-keyword">{{)n</span>A noun on one line<span class="hljs-keyword">}}</span></span>
+i<span class="hljs-operator">=:</span> <span class="hljs-string"><span class="hljs-keyword">{{)n</span>
 A noun over
 several lines
-}}</span>
-j<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;x&#x27;</span> <span class="hljs-built_in">,</span> <span class="hljs-string">{{)nText}}</span> <span class="hljs-built_in">,</span> <span class="hljs-string">&#x27;y&#x27;</span>
+<span class="hljs-keyword">}}</span></span>
+j<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;x&#x27;</span> <span class="hljs-built_in">,</span> <span class="hljs-string"><span class="hljs-keyword">{{)n</span>Text<span class="hljs-keyword">}}</span></span> <span class="hljs-built_in">,</span> <span class="hljs-string">&#x27;y&#x27;</span>

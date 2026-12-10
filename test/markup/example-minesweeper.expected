@@ -1,4 +1,4 @@
-<span class="hljs-title function_">annotate</span><span class="hljs-operator">=:</span> <span class="hljs-punctuation">{{</span>
+<span class="hljs-title function_">annotate</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">{{</span>
   <span class="hljs-keyword">if.</span> <span class="hljs-built_in">*.</span><span class="hljs-operator">/</span> <span class="hljs-number">1</span><span class="hljs-operator">&amp;</span><span class="hljs-built_in">&gt;:</span> <span class="hljs-built_in">$</span><span class="hljs-variable language_">y</span> <span class="hljs-keyword">do.</span>
     <span class="hljs-built_in">]</span> <span class="hljs-variable language_">y</span>
   <span class="hljs-keyword">elseif.</span> <span class="hljs-number">1</span> <span class="hljs-built_in">=</span> <span class="hljs-built_in">{.</span><span class="hljs-built_in">$</span><span class="hljs-variable language_">y</span> <span class="hljs-keyword">do.</span>
@@ -12,9 +12,9 @@
   <span class="hljs-keyword">else.</span>
     board_ge_2_x_2 <span class="hljs-variable language_">y</span>
   <span class="hljs-keyword">end.</span>
-<span class="hljs-punctuation">}}</span>
+<span class="hljs-keyword">}}</span>
 
-<span class="hljs-title function_">board_ge_2_x_2</span><span class="hljs-operator">=:</span> <span class="hljs-punctuation">{{</span>
+<span class="hljs-title function_">board_ge_2_x_2</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">{{</span>
   bomb      <span class="hljs-operator">=.</span> <span class="hljs-string">&#x27;*&#x27;</span><span class="hljs-operator">&quot;</span><span class="hljs-number">_</span>
   bomb_next <span class="hljs-operator">=.</span> <span class="hljs-built_in">&quot;:</span><span class="hljs-operator">@</span><span class="hljs-built_in">{:</span>
   clear     <span class="hljs-operator">=.</span> <span class="hljs-string">&#x27; &#x27;</span><span class="hljs-operator">&quot;</span><span class="hljs-number">_</span>
@@ -46,15 +46,15 @@
 
 
   <span class="hljs-built_in">;</span><span class="hljs-operator">&quot;</span><span class="hljs-number">1</span> is_bomb are_bombs_next no_bombs board
-<span class="hljs-punctuation">}}</span>
+<span class="hljs-keyword">}}</span>
 
-<span class="hljs-title function_">board_2_x_2</span><span class="hljs-operator">=:</span><span class="hljs-punctuation">{{</span>
+<span class="hljs-title function_">board_2_x_2</span><span class="hljs-operator">=:</span><span class="hljs-keyword">{{</span>
   bombs     <span class="hljs-operator">=.</span> <span class="hljs-built_in">+</span><span class="hljs-operator">/</span><span class="hljs-operator">^:</span><span class="hljs-number">_</span> <span class="hljs-string">&#x27; *&#x27;</span><span class="hljs-operator">&amp;</span><span class="hljs-built_in">i.</span> <span class="hljs-variable language_">y</span>
 
   <span class="hljs-built_in">;</span><span class="hljs-operator">&quot;</span><span class="hljs-number">1</span> <span class="hljs-built_in">&quot;:</span><span class="hljs-operator">@</span>bombs<span class="hljs-operator">&quot;</span><span class="hljs-number">_</span><span class="hljs-operator">^:</span><span class="hljs-punctuation">(</span><span class="hljs-built_in">[:</span> <span class="hljs-built_in">-.</span> <span class="hljs-string">&#x27;*&#x27;</span><span class="hljs-operator">&amp;</span><span class="hljs-built_in">-:</span> <span class="hljs-built_in">+.</span> <span class="hljs-string">&#x27; &#x27;</span><span class="hljs-operator">&amp;</span><span class="hljs-built_in">-:</span> <span class="hljs-built_in">*.</span> bombs <span class="hljs-built_in">=</span> <span class="hljs-number">0</span><span class="hljs-operator">&quot;</span><span class="hljs-number">_</span><span class="hljs-punctuation">)</span> <span class="hljs-built_in">each</span> <span class="hljs-variable language_">y</span>
-<span class="hljs-punctuation">}}</span>
+<span class="hljs-keyword">}}</span>
 
-<span class="hljs-title function_">board_1_x_n</span><span class="hljs-operator">=:</span> <span class="hljs-punctuation">{{</span>
+<span class="hljs-title function_">board_1_x_n</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">{{</span>
   matrix <span class="hljs-operator">=.</span> <span class="hljs-string">&#x27; *&#x27;</span><span class="hljs-operator">&amp;</span><span class="hljs-built_in">i.</span> <span class="hljs-variable language_">y</span>
   count  <span class="hljs-operator">=.</span> <span class="hljs-built_in">+</span><span class="hljs-operator">/</span><span class="hljs-operator">^:</span><span class="hljs-number">_</span> <span class="hljs-built_in">every</span>
   is_bomb        <span class="hljs-operator">=.</span> <span class="hljs-string">&#x27;*&#x27;</span><span class="hljs-operator">&quot;</span><span class="hljs-number">_</span><span class="hljs-operator">^:</span><span class="hljs-punctuation">(</span><span class="hljs-number">1</span> <span class="hljs-built_in">-:</span> <span class="hljs-built_in">{.</span><span class="hljs-punctuation">)</span> <span class="hljs-built_in">each</span>
@@ -67,4 +67,4 @@
   board         <span class="hljs-operator">=.</span> matrix <span class="hljs-built_in">&lt;</span><span class="hljs-operator">@</span><span class="hljs-built_in">,</span><span class="hljs-operator">&quot;</span><span class="hljs-number">0</span> sectors_count
 
   <span class="hljs-built_in">;</span><span class="hljs-operator">&quot;</span><span class="hljs-number">1</span> is_bomb are_bombs_next no_bombs board
-<span class="hljs-punctuation">}}</span>
+<span class="hljs-keyword">}}</span>

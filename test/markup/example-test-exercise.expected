@@ -1,6 +1,6 @@
 <span class="hljs-meta">#! /opt/j9.5/bin/jconsole</span>
 
-<span class="hljs-title function_">try_error</span><span class="hljs-operator">=:</span> <span class="hljs-number">3</span> <span class="hljs-operator">:</span> <span class="hljs-number">0</span>
+<span class="hljs-title function_">try_error</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">3 : 0</span>
   <span class="hljs-keyword">for_i.</span> <span class="hljs-variable language_">y</span> <span class="hljs-keyword">do.</span> 
     test_name      <span class="hljs-operator">=.</span> <span class="hljs-built_in">&gt;</span> i
     error_expected <span class="hljs-operator">=.</span> <span class="hljs-punctuation">(</span> <span class="hljs-number">5</span> <span class="hljs-built_in">}.</span> test_name <span class="hljs-built_in">,</span> <span class="hljs-string">&#x27;_expect&#x27;</span><span class="hljs-punctuation">)</span><span class="hljs-operator">~</span>
@@ -14,9 +14,9 @@
     <span class="hljs-keyword">end.</span>
   <span class="hljs-keyword">end.</span>
   <span class="hljs-number">1</span> <span class="hljs-keyword">return.</span>
-<span class="hljs-punctuation">)</span>
+<span class="hljs-keyword">)</span>
 
-<span class="hljs-title function_">main</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">monad</span> <span class="hljs-keyword">define</span>
+<span class="hljs-title function_">main</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">monad define</span>
   exercise_dir<span class="hljs-operator">=.</span> <span class="hljs-number">_1</span> <span class="hljs-built_in">{</span> <span class="hljs-built_in">ARGV</span>
   <span class="hljs-number">1</span><span class="hljs-operator">!:</span><span class="hljs-number">44</span> <span class="hljs-built_in">&gt;</span>exercise_dir
   tests<span class="hljs-operator">=.</span> <span class="hljs-punctuation">(</span><span class="hljs-string">&#x27;[a-zA-Z0-9[-]*]*[.]ijs&#x27;</span><span class="hljs-built_in">;</span> <span class="hljs-string">&#x27;.meta/example.ijs&#x27;</span><span class="hljs-punctuation">)</span> <span class="hljs-built_in">rxrplc</span> <span class="hljs-number">1</span><span class="hljs-operator">!:</span><span class="hljs-number">1</span> <span class="hljs-built_in">&lt;</span><span class="hljs-string">&#x27;test.ijs&#x27;</span>     <span class="hljs-comment">NB. Replace load directive for the tests</span>
@@ -34,6 +34,6 @@
     <span class="hljs-built_in">exit</span> <span class="hljs-built_in">-.</span> <span class="hljs-number">0</span><span class="hljs-operator">!:</span><span class="hljs-number">3</span> fputs <span class="hljs-punctuation">(</span><span class="hljs-built_in">,</span><span class="hljs-operator">&amp;</span><span class="hljs-punctuation">(</span><span class="hljs-built_in">quote</span><span class="hljs-string">&#x27;&#x27;</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-built_in">every</span> tests
   <span class="hljs-keyword">end.</span>
 
-<span class="hljs-punctuation">)</span>
+<span class="hljs-keyword">)</span>
 
 main<span class="hljs-string">&#x27;&#x27;</span>

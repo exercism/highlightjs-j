@@ -174,6 +174,14 @@ const MODIFIERS = [
 const NAME = "[A-Za-z][A-Za-z0-9_]*";
 const GRAPHIC = "[=<>+*\\-%^$~|,;#!/\\\\\\[\\]{}\"`@&?.:]";
 
+// `3 : 0`, `monad define` and `verb def 0` open a definition that runs to a
+// line holding only ). `3 : '- y'` and `verb def '- y'` hold it in a string.
+const CODE_KIND = /(?:13|[1-4]|monad|dyad|verb|adverb|conjunction)/;
+const NOUN_KIND = /(?:0|noun)/;
+const BLOCK_OPENER =
+  /[ \t]+(?:define\b|:[ \t]*0(?![\w.:])|def[ \t]+0(?![\w.:]))/;
+const STRING_OPENER = /[ \t]+(?::|def)(?=[ \t]*\(?[ \t]*')/;
+
 const CLOSING_LINE = /^[ \t]*\)[ \t]*$/;
 
 function escape(text: string): string {
@@ -195,7 +203,7 @@ export default function (hljs: HLJSApi): Language {
   const COMMENT: Mode = hljs.COMMENT(/NB\.(?![.:])/, /$/, { relevance: 10 });
 
   // `Note 'title'` starts a block of text that runs to a line holding only )
-  const NOTE: Mode = hljs.COMMENT(/^Note\b(?![ \t]*=[.:])/, CLOSING_LINE, {
+  const NOTE: Mode = hljs.COMMENT(/^[ \t]*Note\b(?![ \t]*=[.:])/, CLOSING_LINE, {
     relevance: 2,
   });
 
@@ -224,10 +232,16 @@ export default function (hljs: HLJSApi): Language {
     relevance: 2,
   };
 
+  // `{{)n` ends at the first }} on its own line. Without one, it runs to a line
+  // that starts with }}.
   const NOUN_DIRECT_DEFINITION: Mode = {
     scope: "string",
-    begin: /\{\{\)n/,
-    end: /\}\}/,
+    beginScope: "keyword",
+    endScope: "keyword",
+    variants: [
+      { begin: /\{\{\)n(?=.*\}\})/, end: /\}\}/ },
+      { begin: /\{\{\)n/, end: /^\}\}/ },
+    ],
     relevance: 2,
   };
 
@@ -290,11 +304,17 @@ export default function (hljs: HLJSApi): Language {
     relevance: 0,
   };
 
-  const EXPLICIT_START = regex.either(
-    /[1-9]\d*[ \t]+:[ \t]*(?:0(?![\w.:])|')/,
-    /(?:monad|dyad|verb|adverb|conjunction)[ \t]+define\b/,
+  const CODE_BLOCK_START = regex.either(
+    regex.concat(CODE_KIND, BLOCK_OPENER),
     /define\b/
   );
+
+  // The opener of a definition held in a string, which stays a string
+  const STRING_DEFINITION_START: Mode = {
+    scope: "keyword",
+    match: regex.concat(regex.either(CODE_KIND, NOUN_KIND), STRING_OPENER),
+    relevance: 2,
+  };
 
   // `name=: {{ ... }}` and `name=: 3 : 0` define a verb, adverb or
   // conjunction. `name=: +/ % #` could be any of them, so its name stays plain.
@@ -307,7 +327,11 @@ export default function (hljs: HLJSApi): Language {
         regex.lookahead(
           regex.concat(
             /[ \t]*/,
-            regex.either(/\{\{(?!\)n)(?![.:])/, EXPLICIT_START)
+            regex.either(
+              /\{\{(?!\)n)(?![.:])/,
+              CODE_BLOCK_START,
+              regex.concat(CODE_KIND, STRING_OPENER)
+            )
           )
         )
       ),
@@ -321,6 +345,7 @@ export default function (hljs: HLJSApi): Language {
     STRING,
     NOUN_DIRECT_DEFINITION,
     DEFINITION,
+    STRING_DEFINITION_START,
     LABEL,
     CONSTANT_VERB,
     NUMBER,
@@ -334,10 +359,10 @@ export default function (hljs: HLJSApi): Language {
   // otherwise match first
   const DIRECT_DEFINITION: Mode = {
     begin: /\{\{(?!\)n)(?:\)[acdmv*])?(?![.:])/,
-    beginScope: "punctuation",
+    beginScope: "keyword",
     end: /(?!)/,
     contains: [
-      { scope: "punctuation", match: /\}\}(?![.:])/, endsParent: true },
+      { scope: "keyword", match: /\}\}(?![.:])/, endsParent: true },
       "self",
       ...CODE,
       EXPLICIT_IDENTIFIER,
@@ -348,37 +373,19 @@ export default function (hljs: HLJSApi): Language {
   // A child that ends its parent on a line holding only ), because a ) at the
   // start of a line would otherwise be read as a parenthesis
   const CLOSE: Mode = {
-    scope: "punctuation",
+    scope: "keyword",
     match: CLOSING_LINE,
     endsParent: true,
   };
 
-  const EXPLICIT_DEFINITION_START: Mode[] = [
-    {
-      match: [/(?:monad|dyad|verb|adverb|conjunction)/, /[ \t]+/, /define\b/],
-      scope: { 1: "keyword", 3: "keyword" },
-    },
-    { scope: "keyword", match: /define\b/ },
-    {
-      match: [/[1-9]\d*/, /[ \t]+/, /:/, /[ \t]*/, /0/],
-      scope: { 1: "number", 3: "operator", 5: "number" },
-    },
-  ];
-
-  // `3 : 0` and `monad define` start a definition that runs to a line holding
-  // only ). The lines in between are code.
+  // The lines between the opener and the closing ) are code
   const EXPLICIT_DEFINITION: Mode = {
-    begin: regex.lookahead(
-      regex.either(
-        /[1-9]\d*[ \t]+:[ \t]*0(?![\w.:])/,
-        /(?:monad|dyad|verb|adverb|conjunction)[ \t]+define\b/,
-        /define\b/
-      )
-    ),
+    begin: CODE_BLOCK_START,
+    beginScope: "keyword",
     end: /(?!)/,
     contains: [
       CLOSE,
-      ...EXPLICIT_DEFINITION_START,
+      { scope: "keyword", match: CODE_BLOCK_START },
       DIRECT_DEFINITION,
       ...CODE,
       EXPLICIT_IDENTIFIER,
@@ -386,28 +393,18 @@ export default function (hljs: HLJSApi): Language {
     relevance: 2,
   };
 
-  // `0 : 0` and `noun define` start a noun that runs to a line holding only ).
-  // The lines in between are text.
+  // The lines between the opener and the closing ) are text
   const NOUN_DEFINITION: Mode = {
-    begin: regex.lookahead(
-      regex.either(/0[ \t]+:[ \t]*0(?![\w.:])/, /noun[ \t]+define\b/)
-    ),
+    begin: regex.concat(NOUN_KIND, BLOCK_OPENER),
+    beginScope: "keyword",
     end: /(?!)/,
     contains: [
       CLOSE,
-      {
-        match: [/noun/, /[ \t]+/, /define\b/],
-        scope: { 1: "keyword", 3: "keyword" },
-      },
-      {
-        match: [/0/, /[ \t]+/, /:/, /[ \t]*/, /0/],
-        scope: { 1: "number", 3: "operator", 5: "number" },
-      },
       COMMENT,
       {
         scope: "string",
         begin: /\n/,
-        end: regex.lookahead(/^[ \t]*\)[ \t]*$/),
+        end: regex.lookahead(CLOSING_LINE),
       },
     ],
     relevance: 2,

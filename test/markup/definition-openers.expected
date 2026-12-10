@@ -1,0 +1,30 @@
+<span class="hljs-title function_">f</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">monad define</span>
+  <span class="hljs-variable language_">y</span>
+<span class="hljs-keyword">)</span>
+<span class="hljs-title function_">f</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">3 define</span>
+  <span class="hljs-variable language_">y</span>
+<span class="hljs-keyword">)</span>
+<span class="hljs-title function_">f</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">verb def 0</span>
+  <span class="hljs-variable language_">y</span>
+<span class="hljs-keyword">)</span>
+<span class="hljs-title function_">f</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">3 : 0</span>
+  <span class="hljs-variable language_">y</span>
+<span class="hljs-keyword">)</span>
+<span class="hljs-punctuation">(</span><span class="hljs-keyword">4 : 0</span><span class="hljs-punctuation">)</span><span class="hljs-operator">&quot;</span><span class="hljs-number">1</span>
+  <span class="hljs-variable language_">x</span> <span class="hljs-built_in">+</span> <span class="hljs-variable language_">y</span>
+<span class="hljs-keyword">)</span>
+<span class="hljs-title function_">f</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">verb def</span> <span class="hljs-string">&#x27;x + y&#x27;</span>
+<span class="hljs-title function_">f</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">monad def</span> <span class="hljs-string">&#x27;&#x27;</span>
+<span class="hljs-title function_">f</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">3 :</span> <span class="hljs-punctuation">(</span><span class="hljs-string">&#x27;- y&#x27;</span><span class="hljs-punctuation">)</span>
+<span class="hljs-title function_">f</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">1 :</span><span class="hljs-string">&#x27;u y&#x27;</span>
+t<span class="hljs-operator">=:</span> <span class="hljs-keyword">0 : 0</span><span class="hljs-string">
+text
+</span><span class="hljs-keyword">)</span>
+t<span class="hljs-operator">=:</span> <span class="hljs-keyword">0 define</span><span class="hljs-string">
+text
+</span><span class="hljs-keyword">)</span>
+t<span class="hljs-operator">=:</span> <span class="hljs-keyword">noun def</span> <span class="hljs-string">&#x27;text&#x27;</span>
+<span class="hljs-title function_">f</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">{{)d</span> <span class="hljs-variable language_">x</span> <span class="hljs-built_in">+</span> <span class="hljs-variable language_">y</span> <span class="hljs-keyword">}}</span>
+t<span class="hljs-operator">=:</span> <span class="hljs-string"><span class="hljs-keyword">{{)n</span> text <span class="hljs-keyword">}}</span></span>
+verb<span class="hljs-operator">=:</span> <span class="hljs-number">3</span>
+def0<span class="hljs-operator">=:</span> <span class="hljs-number">10</span> <span class="hljs-operator">:</span> y

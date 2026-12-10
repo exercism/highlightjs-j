@@ -1,17 +1,28 @@
-text<span class="hljs-operator">=:</span> <span class="hljs-number">0</span> <span class="hljs-operator">:</span> <span class="hljs-number">0</span><span class="hljs-string">
+text<span class="hljs-operator">=:</span> <span class="hljs-keyword">0 : 0</span><span class="hljs-string">
 Everything here is text: &#x27;quotes&#x27;, NB. comments, if. and {{ }}.
   Indented lines too.
-</span><span class="hljs-punctuation">)</span>
+</span><span class="hljs-keyword">)</span>
 
-empty<span class="hljs-operator">=:</span> <span class="hljs-number">0</span> <span class="hljs-operator">:</span> <span class="hljs-number">0</span><span class="hljs-string">
-</span><span class="hljs-punctuation">)</span>
+empty<span class="hljs-operator">=:</span> <span class="hljs-keyword">0 : 0</span><span class="hljs-string">
+</span><span class="hljs-keyword">)</span>
 
-lines<span class="hljs-operator">=:</span> <span class="hljs-keyword">noun</span> <span class="hljs-keyword">define</span><span class="hljs-string">
+lines<span class="hljs-operator">=:</span> <span class="hljs-keyword">noun define</span><span class="hljs-string">
 one
 two
-</span><span class="hljs-punctuation">)</span>
+</span><span class="hljs-keyword">)</span>
 
-<span class="hljs-number">0</span> <span class="hljs-operator">:</span> <span class="hljs-number">0</span> <span class="hljs-comment">NB. text that nobody names</span><span class="hljs-string">
+<span class="hljs-keyword">0 : 0</span> <span class="hljs-comment">NB. text that nobody names</span><span class="hljs-string">
   Usage notes
-</span><span class="hljs-punctuation">)</span>
+</span><span class="hljs-keyword">)</span>
 after<span class="hljs-operator">=:</span> <span class="hljs-number">1</span>
+
+inner<span class="hljs-operator">=:</span> <span class="hljs-string"><span class="hljs-keyword">{{)n</span>
+a }} b
+  }}
+<span class="hljs-keyword">}}</span></span>
+after<span class="hljs-operator">=:</span> <span class="hljs-number">1</span>
+titled<span class="hljs-operator">=:</span> <span class="hljs-string"><span class="hljs-keyword">{{)n</span> text after the opening
+a }} b
+<span class="hljs-keyword">}}</span></span>
+after<span class="hljs-operator">=:</span> <span class="hljs-number">1</span>
+pair<span class="hljs-operator">=:</span> <span class="hljs-string"><span class="hljs-keyword">{{)n</span> a <span class="hljs-keyword">}}</span></span> <span class="hljs-built_in">,</span> <span class="hljs-string"><span class="hljs-keyword">{{)n</span> b <span class="hljs-keyword">}}</span></span>

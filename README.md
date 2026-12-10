@@ -10,6 +10,7 @@ The grammar highlights:
 - the nouns `a.` and `a:`, and constant verbs such as `0:` and `_:`
 - control words such as `if.`, `for_name.` and `goto_name.`
 - explicit definitions (`3 : 0`, `monad define` and others) and direct definitions (`{{ ... }}`), with `x`, `y`, `u`, `v`, `m` and `n` inside them
+- whatever opens a definition (`3 : 0`, `monad define`, `verb def`, `{{`, `0 : 0` and others) and the `)` or `}}` that closes it, as one `keyword`
 - the names in a multiple assignment, such as `'a b'=: 1 2`
 - the name in `name=: {{ ... }}`, `name=: 3 : 0` and `name=: monad define`
 - noun definitions (`0 : 0`, `noun define` and `{{)n ... }}`) as text
@@ -23,7 +24,6 @@ The grammar works in every browser supported by highlight.js, because it avoids 
 - J's syntax doesn't show whether a name holds a noun, a verb, an adverb or a conjunction.
   The grammar marks a name as a function's name if an explicit or direct definition is assigned to it.
   Other names, such as a tacit verb in `mean=: +/ % #`, stay plain.
-- A noun written as `{{)n ... }}` ends at the first `}}`, even in the middle of a line.
 - An explicit definition such as `3 : 0` inside a direct definition is highlighted as ordinary code, and its closing `)` as a parenthesis.
 - Names from the standard library keep their colour if a program defines its own name with the same spelling.
 

@@ -15,3 +15,14 @@ two
   Usage notes
 )
 after=: 1
+
+inner=: {{)n
+a }} b
+  }}
+}}
+after=: 1
+titled=: {{)n text after the opening
+a }} b
+}}
+after=: 1
+pair=: {{)n a }} , {{)n b }}
