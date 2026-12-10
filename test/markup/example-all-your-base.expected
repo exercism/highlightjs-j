@@ -11,7 +11,7 @@
 
 
 <span class="hljs-title function_">rebase</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">monad</span> <span class="hljs-keyword">define</span>
-  <span class="hljs-string">&#x27;input_base digits output_base&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">y</span>                            <span class="hljs-comment">NB. splits inputs and assing to its proper name</span>
+  <span class="hljs-punctuation">&#x27;</span><span class="hljs-variable">input_base</span> <span class="hljs-variable">digits</span> <span class="hljs-variable">output_base</span><span class="hljs-punctuation">&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">y</span>                            <span class="hljs-comment">NB. splits inputs and assing to its proper name</span>
   
   valid_bases  <span class="hljs-operator">=.</span> input_base <span class="hljs-built_in">*.</span><span class="hljs-operator">&amp;</span><span class="hljs-punctuation">(</span><span class="hljs-number">2</span><span class="hljs-operator">&amp;</span><span class="hljs-built_in">&lt;:</span><span class="hljs-punctuation">)</span> output_base
   valid_digits <span class="hljs-operator">=.</span> input_base <span class="hljs-built_in">*.</span><span class="hljs-operator">/</span><span class="hljs-operator">@:</span><span class="hljs-punctuation">(</span><span class="hljs-number">0</span><span class="hljs-operator">&amp;</span><span class="hljs-built_in">&lt;:</span><span class="hljs-operator">@:</span><span class="hljs-built_in">]</span> <span class="hljs-built_in">,</span> <span class="hljs-built_in">&gt;</span><span class="hljs-punctuation">)</span> digits

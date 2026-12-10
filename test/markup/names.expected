@@ -8,6 +8,6 @@ name_robot_
 <span class="hljs-built_in">echo</span> <span class="hljs-built_in">each</span> <span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">3</span>
 <span class="hljs-built_in">smoutput</span> <span class="hljs-string">&#x27;x&#x27;</span>
 <span class="hljs-built_in">assert</span> <span class="hljs-number">1</span> <span class="hljs-built_in">=</span> <span class="hljs-number">1</span>
-<span class="hljs-string">&#x27;a b&#x27;</span><span class="hljs-operator">=:</span> <span class="hljs-number">1</span> <span class="hljs-number">2</span>
+<span class="hljs-punctuation">&#x27;</span><span class="hljs-variable">a</span> <span class="hljs-variable">b</span><span class="hljs-punctuation">&#x27;</span><span class="hljs-operator">=:</span> <span class="hljs-number">1</span> <span class="hljs-number">2</span>
 my_name1<span class="hljs-operator">=:</span> x <span class="hljs-built_in">,</span> y
 count<span class="hljs-operator">=:</span> <span class="hljs-built_in">#</span> y

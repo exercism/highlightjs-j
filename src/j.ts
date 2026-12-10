@@ -207,6 +207,21 @@ export default function (hljs: HLJSApi): Language {
     relevance: 0,
   };
 
+  // `'a b'=: 1 2` assigns to each name in the string. With a leading `, it
+  // assigns the verbs in a gerund.
+  const MULTIPLE_ASSIGNMENT: Mode = {
+    begin:
+      /'(?=`?[ \t]*[A-Za-z]\w*(?:[ \t]+[A-Za-z]\w*)*[ \t]*'[ \t]*=[.:](?![.:]))/,
+    beginScope: "punctuation",
+    end: /'/,
+    endScope: "punctuation",
+    contains: [
+      { scope: "operator", match: /`/ },
+      { scope: "variable", match: /[A-Za-z]\w*/ },
+    ],
+    relevance: 2,
+  };
+
   const NOUN_DIRECT_DEFINITION: Mode = {
     scope: "string",
     begin: /\{\{\)n/,
@@ -300,6 +315,7 @@ export default function (hljs: HLJSApi): Language {
 
   const CODE: Mode[] = [
     COMMENT,
+    MULTIPLE_ASSIGNMENT,
     STRING,
     NOUN_DIRECT_DEFINITION,
     DEFINITION,

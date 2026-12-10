@@ -10,6 +10,7 @@ The grammar highlights:
 - the nouns `a.` and `a:`, and constant verbs such as `0:` and `_:`
 - control words such as `if.`, `for_name.` and `goto_name.`
 - explicit definitions (`3 : 0`, `monad define` and others) and direct definitions (`{{ ... }}`), with `x`, `y`, `u`, `v`, `m` and `n` inside them
+- the names in a multiple assignment, such as `'a b'=: 1 2`
 - the name in `name=: {{ ... }}`, `name=: 3 : 0` and `name=: monad define`
 - noun definitions (`0 : 0`, `noun define` and `{{)n ... }}`) as text
 - common names from the standard library, such as `echo`, `each`, `require` and `LF`

@@ -1,12 +1,12 @@
 <span class="hljs-comment">NB. Adapted from this approach: https://exercism.org/tracks/scala/exercises/food-chain/approaches/move-complexity-to-data</span>
 <span class="hljs-title function_">recite</span><span class="hljs-operator">=:</span><span class="hljs-punctuation">{{)m</span>
-  <span class="hljs-string">&#x27;s e&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">y</span>
+  <span class="hljs-punctuation">&#x27;</span><span class="hljs-variable">s</span> <span class="hljs-variable">e</span><span class="hljs-punctuation">&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">y</span>
   mask<span class="hljs-operator">=.</span> <span class="hljs-number">1</span> <span class="hljs-punctuation">(</span>s <span class="hljs-built_in">+</span> <span class="hljs-built_in">i.</span> <span class="hljs-built_in">&gt;:</span> e <span class="hljs-built_in">-</span> s<span class="hljs-punctuation">)</span><span class="hljs-operator">}</span> <span class="hljs-number">9</span><span class="hljs-built_in">#</span><span class="hljs-number">0</span>
   <span class="hljs-built_in">LF</span> <span class="hljs-built_in">joinstring</span> mask <span class="hljs-built_in">#</span> verses
 <span class="hljs-punctuation">}}</span>
 
 <span class="hljs-title function_">backwash</span><span class="hljs-operator">=:</span> <span class="hljs-punctuation">{{)d</span>
-  <span class="hljs-string">&#x27;s e&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">y</span>
+  <span class="hljs-punctuation">&#x27;</span><span class="hljs-variable">s</span> <span class="hljs-variable">e</span><span class="hljs-punctuation">&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">y</span>
   <span class="hljs-built_in">joinstring</span> <span class="hljs-punctuation">(</span>e <span class="hljs-built_in">-</span> s<span class="hljs-punctuation">)</span> <span class="hljs-built_in">{.</span> s <span class="hljs-built_in">}.</span> <span class="hljs-punctuation">(</span><span class="hljs-built_in">&lt;</span><span class="hljs-operator">;.</span><span class="hljs-number">2</span> <span class="hljs-variable language_">x</span><span class="hljs-punctuation">)</span>
 <span class="hljs-punctuation">}}</span>
 
