@@ -1,0 +1,36 @@
+square=: 3 : 0
+  y * y
+)
+
+add=: dyad define
+  x + y
+)
+
+both=: verb define
+  - y
+:
+  x - y
+)
+
+twice=: adverb define
+  u u y
+)
+
+atop=: conjunction define
+  u v y
+)
+
+double=: monad define NB. a comment after define
+  2 * y
+)
+
+plus=: 4 : 'x + y'
+each_twice=: 1 : 'u u y'
+negate=: 13 : '- y'
+
+  indented=: monad define
+    y
+  )
+
+  (y)
+x + y

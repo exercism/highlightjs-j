@@ -1,0 +1,17 @@
+text<span class="hljs-operator">=:</span> <span class="hljs-number">0</span> <span class="hljs-operator">:</span> <span class="hljs-number">0</span><span class="hljs-string">
+Everything here is text: &#x27;quotes&#x27;, NB. comments, if. and {{ }}.
+  Indented lines too.
+</span><span class="hljs-punctuation">)</span>
+
+empty<span class="hljs-operator">=:</span> <span class="hljs-number">0</span> <span class="hljs-operator">:</span> <span class="hljs-number">0</span><span class="hljs-string">
+</span><span class="hljs-punctuation">)</span>
+
+lines<span class="hljs-operator">=:</span> <span class="hljs-keyword">noun</span> <span class="hljs-keyword">define</span><span class="hljs-string">
+one
+two
+</span><span class="hljs-punctuation">)</span>
+
+<span class="hljs-number">0</span> <span class="hljs-operator">:</span> <span class="hljs-number">0</span> <span class="hljs-comment">NB. text that nobody names</span><span class="hljs-string">
+  Usage notes
+</span><span class="hljs-punctuation">)</span>
+after<span class="hljs-operator">=:</span> <span class="hljs-number">1</span>

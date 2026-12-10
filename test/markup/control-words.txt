@@ -1,0 +1,29 @@
+check=: {{
+  if. y < 0 do.
+    _1
+  elseif. y = 0 do.
+    0
+  else.
+    1
+  end.
+}}
+loop=: 3 : 0
+  for_i. i. y do.
+    if. i > 5 do. break. end.
+    continue.
+  end.
+  for. y do. echo 'tick' end.
+  while. y > 0 do. y=. <: y end.
+  whilst. 0 do. end.
+  select. y
+  case. 1 do. 'one'
+  fcase. 2 do.
+  case. 3;4 do. 'few'
+  end.
+  try. 1 % 0 catch. 0 catchd. 1 catcht. 2 end.
+  goto_done.
+  label_done.
+  assert. y >: 0
+  throw.
+  return.
+)

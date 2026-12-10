@@ -1,0 +1,29 @@
+<span class="hljs-built_in">load</span> <span class="hljs-string">&#x27;bob.ijs&#x27;</span>
+
+bob_test_20_ignore<span class="hljs-operator">=:</span> <span class="hljs-number">1</span> <span class="hljs-comment">NB. Change this value to 0 to run this test</span>
+<span class="hljs-title function_">test_bob_test_20</span>  <span class="hljs-operator">=:</span> <span class="hljs-keyword">monad</span> <span class="hljs-keyword">define</span>
+  Description<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;alternate silence&#x27;</span>
+
+
+  <span class="hljs-comment">NB. heyBob=. &#x27;										&#x27;</span>
+  <span class="hljs-comment">NB. expected=. &#x27;Fine. Be that way!&#x27;</span>
+  <span class="hljs-built_in">assert</span> <span class="hljs-string">&#x27;Fine. Be that way!&#x27;</span> <span class="hljs-built_in">=</span><span class="hljs-operator">&amp;</span><span class="hljs-built_in">&gt;</span> response <span class="hljs-string">&#x27;										&#x27;</span>
+<span class="hljs-punctuation">)</span>
+
+bob_test_21_ignore<span class="hljs-operator">=:</span> <span class="hljs-number">1</span> <span class="hljs-comment">NB. Change this value to 0 to run this test</span>
+<span class="hljs-title function_">test_bob_test_21</span>  <span class="hljs-operator">=:</span> <span class="hljs-keyword">monad</span> <span class="hljs-keyword">define</span>
+  Description<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;multiple line question&#x27;</span>
+
+
+  <span class="hljs-comment">NB. heyBob=. 0 : 0</span>
+<span class="hljs-comment">NB. Does this cryogenic chamber make me look fat?</span>
+<span class="hljs-comment">NB. No.</span>
+<span class="hljs-comment">NB.)</span>
+  <span class="hljs-comment">NB. expected=. &#x27;Whatever.&#x27;</span>
+  <span class="hljs-built_in">assert</span> <span class="hljs-string">&#x27;Whatever.&#x27;</span> <span class="hljs-built_in">=</span><span class="hljs-operator">&amp;</span><span class="hljs-built_in">&gt;</span> response <span class="hljs-string">{{)n
+Does this cryogenic chamber make me look fat?
+No.
+}}</span>
+<span class="hljs-punctuation">)</span>
+
+bob_test_22_ignore<span class="hljs-operator">=:</span> <span class="hljs-number">1</span> <span class="hljs-comment">NB. Change this value to 0 to run this test</span>

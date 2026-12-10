@@ -1,0 +1,13 @@
+a<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;Hello, World!&#x27;</span>
+b<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;It&#x27;&#x27;s a doubled quote&#x27;</span>
+c<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;&#x27;</span>
+d<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;NB. =: {{ }} if. do.&#x27;</span>
+e<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;one&#x27;</span><span class="hljs-built_in">;</span><span class="hljs-string">&#x27;two&#x27;</span><span class="hljs-built_in">;</span><span class="hljs-string">&#x27;three&#x27;</span>
+f<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;unterminated</span>
+g<span class="hljs-operator">=:</span> <span class="hljs-number">1</span>
+h<span class="hljs-operator">=:</span> <span class="hljs-string">{{)nA noun on one line}}</span>
+i<span class="hljs-operator">=:</span> <span class="hljs-string">{{)n
+A noun over
+several lines
+}}</span>
+j<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;x&#x27;</span> <span class="hljs-built_in">,</span> <span class="hljs-string">{{)nText}}</span> <span class="hljs-built_in">,</span> <span class="hljs-string">&#x27;y&#x27;</span>

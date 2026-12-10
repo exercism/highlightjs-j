@@ -1,0 +1,10 @@
+NB. A comment on its own line
+x=: 1 NB. a comment after code
+y=: 'NB. not a comment' NB. but this is
+z=: xNB. + 1
+NB.
+Note 'A note'
+Everything up to a line holding only ) is a comment,
+including 'quotes', NB. and ) inside a line.
+)
+w=: 2

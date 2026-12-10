@@ -1,0 +1,13 @@
+require 'strings'
+load 'bob.ijs'
+cocurrent 'robot'
+obj=: 'x' conew 'robot'
+name__obj
+name_robot_
+LF , CR , TAB
+echo each 1 2 3
+smoutput 'x'
+assert 1 = 1
+'a b'=: 1 2
+my_name1=: x , y
+count=: # y

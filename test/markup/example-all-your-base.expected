@@ -1,0 +1,24 @@
+<span class="hljs-comment">NB. define rebase_conj as a conjunction:</span>
+<span class="hljs-comment">NB.   u is the output base</span>
+<span class="hljs-comment">NB.   v is the input base</span>
+<span class="hljs-comment">NB. It produces a verb that takes the digits and return the results</span>
+<span class="hljs-comment">NB. for invalid inputs as defined in the exercise it will not output an error or empty</span>
+<span class="hljs-comment">NB. but follows the rule for `#.`:</span>
+<span class="hljs-comment">NB.   for (`input_base=2` and `digits= 1 2 3`)</span>
+<span class="hljs-comment">NB.   =&gt; #. 1 2 3</span>
+<span class="hljs-comment">NB.   =&gt; (1 * 2^2) + (2 * 2^1) + (2 * 2^0) </span>
+<span class="hljs-comment">NB.   =&gt; 11</span>
+
+
+<span class="hljs-title function_">rebase</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">monad</span> <span class="hljs-keyword">define</span>
+  <span class="hljs-string">&#x27;input_base digits output_base&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">y</span>                            <span class="hljs-comment">NB. splits inputs and assing to its proper name</span>
+  
+  valid_bases  <span class="hljs-operator">=.</span> input_base <span class="hljs-built_in">*.</span><span class="hljs-operator">&amp;</span><span class="hljs-punctuation">(</span><span class="hljs-number">2</span><span class="hljs-operator">&amp;</span><span class="hljs-built_in">&lt;:</span><span class="hljs-punctuation">)</span> output_base
+  valid_digits <span class="hljs-operator">=.</span> input_base <span class="hljs-built_in">*.</span><span class="hljs-operator">/</span><span class="hljs-operator">@:</span><span class="hljs-punctuation">(</span><span class="hljs-number">0</span><span class="hljs-operator">&amp;</span><span class="hljs-built_in">&lt;:</span><span class="hljs-operator">@:</span><span class="hljs-built_in">]</span> <span class="hljs-built_in">,</span> <span class="hljs-built_in">&gt;</span><span class="hljs-punctuation">)</span> digits
+
+  <span class="hljs-keyword">if.</span> <span class="hljs-punctuation">(</span>valid_bases <span class="hljs-built_in">*.</span> valid_digits<span class="hljs-punctuation">)</span> <span class="hljs-keyword">do.</span>                   
+    output_base <span class="hljs-punctuation">{{</span> <span class="hljs-built_in">[:</span> <span class="hljs-variable language_">u</span><span class="hljs-operator">&amp;</span><span class="hljs-built_in">#.</span><span class="hljs-operator">^:</span><span class="hljs-number">_1</span> <span class="hljs-variable language_">v</span><span class="hljs-operator">&amp;</span><span class="hljs-built_in">#.</span> <span class="hljs-punctuation">}}</span> input_base digits         <span class="hljs-comment">NB. if all inputs are valid converts the digits    </span>
+  <span class="hljs-keyword">else.</span>
+    <span class="hljs-number">0</span><span class="hljs-built_in">$</span><span class="hljs-number">0</span>                                                          <span class="hljs-comment">NB. else returns `0$0` (empty)</span>
+  <span class="hljs-keyword">end.</span> 
+<span class="hljs-punctuation">)</span>

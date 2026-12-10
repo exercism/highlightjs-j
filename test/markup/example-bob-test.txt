@@ -1,0 +1,29 @@
+load 'bob.ijs'
+
+bob_test_20_ignore=: 1 NB. Change this value to 0 to run this test
+test_bob_test_20  =: monad define
+  Description=: 'alternate silence'
+
+
+  NB. heyBob=. '										'
+  NB. expected=. 'Fine. Be that way!'
+  assert 'Fine. Be that way!' =&> response '										'
+)
+
+bob_test_21_ignore=: 1 NB. Change this value to 0 to run this test
+test_bob_test_21  =: monad define
+  Description=: 'multiple line question'
+
+
+  NB. heyBob=. 0 : 0
+NB. Does this cryogenic chamber make me look fat?
+NB. No.
+NB.)
+  NB. expected=. 'Whatever.'
+  assert 'Whatever.' =&> response {{)n
+Does this cryogenic chamber make me look fat?
+No.
+}}
+)
+
+bob_test_22_ignore=: 1 NB. Change this value to 0 to run this test

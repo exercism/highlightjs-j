@@ -1,0 +1,18 @@
+square=: {{ y * y }}
+add=: {{ x + y }}
+twice=: {{ u u y }}
+atop=: {{ u v y }}
+outer=: {{ {{ y + 1 }} y }}
+monadic=: {{)m
+  y
+}}
+dyadic=: {{)d
+  x , y
+}}
+verbs=: {{)v y }}
+adverbs=: {{)a u/ }}
+conjunctions=: {{)c u@v }}
+applied=: {{ y + 1 }} 3
+first=: {{ 0 { y }} {.@]
+x=: {{ x + y }}
+amend=: 1 (0)} y

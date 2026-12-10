@@ -1,0 +1,26 @@
+<span class="hljs-built_in">load</span> <span class="hljs-string">&#x27;tools/generator/test_class.ijs&#x27;</span>
+
+<span class="hljs-number">0</span> <span class="hljs-operator">:</span> <span class="hljs-number">0</span> <span class="hljs-string">
+  Usage
+  jconsole bin/test_generator.ijs absolut-path-to-canonical-data-json
+  OR
+  jconsole bin/test_generator.ijs slug-on-problem-specs-github
+
+  This script expects that the path `exercise/practice/{slug}` already exists
+</span><span class="hljs-punctuation">)</span>
+
+<span class="hljs-number">0</span> <span class="hljs-operator">:</span> <span class="hljs-number">0</span> <span class="hljs-string">
+  unicode characters are printed as `char_number { a.`
+  extended integers are not handled properly
+</span><span class="hljs-punctuation">)</span>
+
+<span class="hljs-title function_">main</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">monad</span> <span class="hljs-keyword">define</span>
+  slug<span class="hljs-operator">=:</span> <span class="hljs-built_in">&gt;</span> <span class="hljs-number">_1</span> <span class="hljs-built_in">{</span> <span class="hljs-built_in">ARGV</span>
+  c<span class="hljs-operator">=:</span> slug <span class="hljs-built_in">conew</span> <span class="hljs-string">&#x27;testwriter&#x27;</span>
+  path<span class="hljs-operator">=:</span> <span class="hljs-built_in">&lt;</span> <span class="hljs-string">&#x27;exercises/practice/&#x27;</span><span class="hljs-built_in">,</span> slug <span class="hljs-built_in">,</span> <span class="hljs-string">&#x27;/test.ijs&#x27;</span>
+  tests__c <span class="hljs-number">1</span><span class="hljs-operator">!:</span><span class="hljs-number">2</span> path
+  <span class="hljs-built_in">exit</span> <span class="hljs-number">0</span>
+<span class="hljs-punctuation">)</span>
+
+
+main<span class="hljs-string">&#x27;&#x27;</span>

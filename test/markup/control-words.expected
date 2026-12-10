@@ -1,0 +1,29 @@
+<span class="hljs-title function_">check</span><span class="hljs-operator">=:</span> <span class="hljs-punctuation">{{</span>
+  <span class="hljs-keyword">if.</span> <span class="hljs-variable language_">y</span> <span class="hljs-built_in">&lt;</span> <span class="hljs-number">0</span> <span class="hljs-keyword">do.</span>
+    <span class="hljs-number">_1</span>
+  <span class="hljs-keyword">elseif.</span> <span class="hljs-variable language_">y</span> <span class="hljs-built_in">=</span> <span class="hljs-number">0</span> <span class="hljs-keyword">do.</span>
+    <span class="hljs-number">0</span>
+  <span class="hljs-keyword">else.</span>
+    <span class="hljs-number">1</span>
+  <span class="hljs-keyword">end.</span>
+<span class="hljs-punctuation">}}</span>
+<span class="hljs-title function_">loop</span><span class="hljs-operator">=:</span> <span class="hljs-number">3</span> <span class="hljs-operator">:</span> <span class="hljs-number">0</span>
+  <span class="hljs-keyword">for_i.</span> <span class="hljs-built_in">i.</span> <span class="hljs-variable language_">y</span> <span class="hljs-keyword">do.</span>
+    <span class="hljs-keyword">if.</span> i <span class="hljs-built_in">&gt;</span> <span class="hljs-number">5</span> <span class="hljs-keyword">do.</span> <span class="hljs-keyword">break.</span> <span class="hljs-keyword">end.</span>
+    <span class="hljs-keyword">continue.</span>
+  <span class="hljs-keyword">end.</span>
+  <span class="hljs-keyword">for.</span> <span class="hljs-variable language_">y</span> <span class="hljs-keyword">do.</span> <span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;tick&#x27;</span> <span class="hljs-keyword">end.</span>
+  <span class="hljs-keyword">while.</span> <span class="hljs-variable language_">y</span> <span class="hljs-built_in">&gt;</span> <span class="hljs-number">0</span> <span class="hljs-keyword">do.</span> <span class="hljs-variable language_">y</span><span class="hljs-operator">=.</span> <span class="hljs-built_in">&lt;:</span> <span class="hljs-variable language_">y</span> <span class="hljs-keyword">end.</span>
+  <span class="hljs-keyword">whilst.</span> <span class="hljs-number">0</span> <span class="hljs-keyword">do.</span> <span class="hljs-keyword">end.</span>
+  <span class="hljs-keyword">select.</span> <span class="hljs-variable language_">y</span>
+  <span class="hljs-keyword">case.</span> <span class="hljs-number">1</span> <span class="hljs-keyword">do.</span> <span class="hljs-string">&#x27;one&#x27;</span>
+  <span class="hljs-keyword">fcase.</span> <span class="hljs-number">2</span> <span class="hljs-keyword">do.</span>
+  <span class="hljs-keyword">case.</span> <span class="hljs-number">3</span><span class="hljs-built_in">;</span><span class="hljs-number">4</span> <span class="hljs-keyword">do.</span> <span class="hljs-string">&#x27;few&#x27;</span>
+  <span class="hljs-keyword">end.</span>
+  <span class="hljs-keyword">try.</span> <span class="hljs-number">1</span> <span class="hljs-built_in">%</span> <span class="hljs-number">0</span> <span class="hljs-keyword">catch.</span> <span class="hljs-number">0</span> <span class="hljs-keyword">catchd.</span> <span class="hljs-number">1</span> <span class="hljs-keyword">catcht.</span> <span class="hljs-number">2</span> <span class="hljs-keyword">end.</span>
+  <span class="hljs-keyword">goto_done.</span>
+  <span class="hljs-keyword">label_done.</span>
+  <span class="hljs-keyword">assert.</span> <span class="hljs-variable language_">y</span> <span class="hljs-built_in">&gt;:</span> <span class="hljs-number">0</span>
+  <span class="hljs-keyword">throw.</span>
+  <span class="hljs-keyword">return.</span>
+<span class="hljs-punctuation">)</span>

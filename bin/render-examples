@@ -1,0 +1,46 @@
+#!/usr/bin/env bun
+// Renders every J file in a checkout of exercism/j with
+// this grammar, so the output can be checked by eye.
+//
+// Usage: bin/render-examples <path-to-j-track> [--html]
+//
+// By default each token is printed as «scope|text», which makes
+// mis-highlighting easy to spot in a terminal. With --html, it prints the
+// HTML that highlight.js produces.
+import hljs from "highlight.js";
+import { Glob } from "bun";
+import Path from "path";
+import defineJ from "../src/j";
+
+hljs.registerLanguage("j", defineJ);
+
+const [trackDir, flag] = process.argv.slice(2);
+if (!trackDir) {
+  console.error("Usage: bin/render-examples <path-to-j-track> [--html]");
+  process.exit(1);
+}
+
+const unescape = (s: string) =>
+  s
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+
+const toMarkers = (html: string) =>
+  unescape(
+    html
+      .replace(/<span class="hljs-([\w. -]+)">/g, (_, scope) => `«${scope}|`)
+      .replace(/<\/span>/g, "»")
+  );
+
+const glob = new Glob("**/*.ijs");
+const paths = [...glob.scanSync({ cwd: trackDir, dot: true })].sort();
+for (const path of paths) {
+  const code = await Bun.file(Path.join(trackDir, path)).text();
+  const result = hljs.highlight(code, { language: "j" });
+  console.log(`===== ${path}`);
+  console.log(flag === "--html" ? result.value : toMarkers(result.value));
+}
+console.error(`Rendered ${paths.length} files`);

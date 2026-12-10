@@ -1,0 +1,17 @@
+text=: 0 : 0
+Everything here is text: 'quotes', NB. comments, if. and {{ }}.
+  Indented lines too.
+)
+
+empty=: 0 : 0
+)
+
+lines=: noun define
+one
+two
+)
+
+0 : 0 NB. text that nobody names
+  Usage notes
+)
+after=: 1
