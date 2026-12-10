@@ -69,6 +69,7 @@ const ALPHABETIC_MODIFIERS = [
   "F::",
   "H.",
   "L:",
+  "m.",
   "M.",
   "S:",
   "t.",
@@ -137,6 +138,7 @@ const STANDARD_LIBRARY = [
 
 // Graphic adverbs and conjunctions, such as / in +/ and @: in f@:g
 const MODIFIERS = [
+  "$::", // added in J 9.8
   "&.:",
   "/..",
   "&.",
