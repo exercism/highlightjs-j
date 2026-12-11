@@ -1,51 +1,51 @@
 <span class="hljs-comment">NB. Adapted from this approach: https://exercism.org/tracks/scala/exercises/food-chain/approaches/move-complexity-to-data</span>
-<span class="hljs-title function_">recite</span><span class="hljs-operator">=:</span><span class="hljs-punctuation">{{)m</span>
-  <span class="hljs-string">&#x27;s e&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">y</span>
+<span class="hljs-title function_">recite</span><span class="hljs-operator">=:</span><span class="hljs-keyword">{{)m</span>
+  <span class="hljs-punctuation">&#x27;</span><span class="hljs-variable">s</span> <span class="hljs-variable">e</span><span class="hljs-punctuation">&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">y</span>
   mask<span class="hljs-operator">=.</span> <span class="hljs-number">1</span> <span class="hljs-punctuation">(</span>s <span class="hljs-built_in">+</span> <span class="hljs-built_in">i.</span> <span class="hljs-built_in">&gt;:</span> e <span class="hljs-built_in">-</span> s<span class="hljs-punctuation">)</span><span class="hljs-operator">}</span> <span class="hljs-number">9</span><span class="hljs-built_in">#</span><span class="hljs-number">0</span>
-  <span class="hljs-built_in">LF</span> <span class="hljs-built_in">joinstring</span> mask <span class="hljs-built_in">#</span> verses
-<span class="hljs-punctuation">}}</span>
+  LF joinstring mask <span class="hljs-built_in">#</span> verses
+<span class="hljs-keyword">}}</span>
 
-<span class="hljs-title function_">backwash</span><span class="hljs-operator">=:</span> <span class="hljs-punctuation">{{)d</span>
-  <span class="hljs-string">&#x27;s e&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">y</span>
-  <span class="hljs-built_in">joinstring</span> <span class="hljs-punctuation">(</span>e <span class="hljs-built_in">-</span> s<span class="hljs-punctuation">)</span> <span class="hljs-built_in">{.</span> s <span class="hljs-built_in">}.</span> <span class="hljs-punctuation">(</span><span class="hljs-built_in">&lt;</span><span class="hljs-operator">;.</span><span class="hljs-number">2</span> <span class="hljs-variable language_">x</span><span class="hljs-punctuation">)</span>
-<span class="hljs-punctuation">}}</span>
+<span class="hljs-title function_">backwash</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">{{)d</span>
+  <span class="hljs-punctuation">&#x27;</span><span class="hljs-variable">s</span> <span class="hljs-variable">e</span><span class="hljs-punctuation">&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">y</span>
+  joinstring <span class="hljs-punctuation">(</span>e <span class="hljs-built_in">-</span> s<span class="hljs-punctuation">)</span> <span class="hljs-built_in">{.</span> s <span class="hljs-built_in">}.</span> <span class="hljs-punctuation">(</span><span class="hljs-built_in">&lt;</span><span class="hljs-operator">;.</span><span class="hljs-number">2</span> <span class="hljs-variable language_">x</span><span class="hljs-punctuation">)</span>
+<span class="hljs-keyword">}}</span>
 
-fly<span class="hljs-operator">=:</span><span class="hljs-string">{{)nI know an old lady who swallowed a fly.
+fly<span class="hljs-operator">=:</span><span class="hljs-string"><span class="hljs-keyword">{{)n</span>I know an old lady who swallowed a fly.
 I don&#x27;t know why she swallowed the fly. Perhaps she&#x27;ll die.
-}}</span>
+<span class="hljs-keyword">}}</span></span>
 
-spider<span class="hljs-operator">=:</span><span class="hljs-string">{{)nI know an old lady who swallowed a spider.
+spider<span class="hljs-operator">=:</span><span class="hljs-string"><span class="hljs-keyword">{{)n</span>I know an old lady who swallowed a spider.
 It wriggled and jiggled and tickled inside her.
 She swallowed the spider to catch the fly.
-}}</span> <span class="hljs-built_in">,</span> fly backwash <span class="hljs-number">1</span> <span class="hljs-number">2</span>
+<span class="hljs-keyword">}}</span></span> <span class="hljs-built_in">,</span> fly backwash <span class="hljs-number">1</span> <span class="hljs-number">2</span>
 
-bird<span class="hljs-operator">=:</span><span class="hljs-string">{{)nI know an old lady who swallowed a bird.
+bird<span class="hljs-operator">=:</span><span class="hljs-string"><span class="hljs-keyword">{{)n</span>I know an old lady who swallowed a bird.
 How absurd to swallow a bird!
 She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.
-}}</span> <span class="hljs-built_in">,</span> spider backwash <span class="hljs-number">2</span> <span class="hljs-number">4</span>
+<span class="hljs-keyword">}}</span></span> <span class="hljs-built_in">,</span> spider backwash <span class="hljs-number">2</span> <span class="hljs-number">4</span>
 
-cat<span class="hljs-operator">=:</span><span class="hljs-string">{{)nI know an old lady who swallowed a cat.
+cat<span class="hljs-operator">=:</span><span class="hljs-string"><span class="hljs-keyword">{{)n</span>I know an old lady who swallowed a cat.
 Imagine that, to swallow a cat!
 She swallowed the cat to catch the bird.
-}}</span> <span class="hljs-built_in">,</span> bird backwash <span class="hljs-number">2</span> <span class="hljs-number">5</span>
+<span class="hljs-keyword">}}</span></span> <span class="hljs-built_in">,</span> bird backwash <span class="hljs-number">2</span> <span class="hljs-number">5</span>
 
-dog<span class="hljs-operator">=:</span><span class="hljs-string">{{)nI know an old lady who swallowed a dog.
+dog<span class="hljs-operator">=:</span><span class="hljs-string"><span class="hljs-keyword">{{)n</span>I know an old lady who swallowed a dog.
 What a hog, to swallow a dog!
 She swallowed the dog to catch the cat.
-}}</span> <span class="hljs-built_in">,</span> cat backwash <span class="hljs-number">2</span> <span class="hljs-number">6</span>
+<span class="hljs-keyword">}}</span></span> <span class="hljs-built_in">,</span> cat backwash <span class="hljs-number">2</span> <span class="hljs-number">6</span>
 
-goat<span class="hljs-operator">=:</span><span class="hljs-string">{{)nI know an old lady who swallowed a goat.
+goat<span class="hljs-operator">=:</span><span class="hljs-string"><span class="hljs-keyword">{{)n</span>I know an old lady who swallowed a goat.
 Just opened her throat and swallowed a goat!
 She swallowed the goat to catch the dog.
-}}</span> <span class="hljs-built_in">,</span> dog backwash <span class="hljs-number">2</span> <span class="hljs-number">7</span>
+<span class="hljs-keyword">}}</span></span> <span class="hljs-built_in">,</span> dog backwash <span class="hljs-number">2</span> <span class="hljs-number">7</span>
 
-cow<span class="hljs-operator">=:</span><span class="hljs-string">{{)nI know an old lady who swallowed a cow.
+cow<span class="hljs-operator">=:</span><span class="hljs-string"><span class="hljs-keyword">{{)n</span>I know an old lady who swallowed a cow.
 I don&#x27;t know how she swallowed a cow!
 She swallowed the cow to catch the goat.
-}}</span> <span class="hljs-built_in">,</span> goat backwash <span class="hljs-number">2</span> <span class="hljs-number">8</span>
+<span class="hljs-keyword">}}</span></span> <span class="hljs-built_in">,</span> goat backwash <span class="hljs-number">2</span> <span class="hljs-number">8</span>
 
-horse<span class="hljs-operator">=:</span><span class="hljs-string">{{)nI know an old lady who swallowed a horse.
+horse<span class="hljs-operator">=:</span><span class="hljs-string"><span class="hljs-keyword">{{)n</span>I know an old lady who swallowed a horse.
 She&#x27;s dead, of course!
-}}</span>
+<span class="hljs-keyword">}}</span></span>
 
 verses<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;&#x27;</span><span class="hljs-built_in">;</span>fly<span class="hljs-built_in">;</span>spider<span class="hljs-built_in">;</span>bird<span class="hljs-built_in">;</span>cat<span class="hljs-built_in">;</span>dog<span class="hljs-built_in">;</span>goat<span class="hljs-built_in">;</span>cow<span class="hljs-built_in">;</span>horse

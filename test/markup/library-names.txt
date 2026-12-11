@@ -1,0 +1,30 @@
+assert 1
+coclass 'shape'
+cocurrent 'base'
+coinsert 'parent'
+obj=: conew 'shape'
+text=: a , CRLF , LF , CR , TAB , FF , DEL , EAV
+f each y
+f every y
+deb quote nl y
+require 'files'
+load 'script.ijs'
+echo fread 'in.txt'
+smoutput freads 'in.txt'
+'text' fwrite 'out.txt'
+'text' fwrites 'out.txt'
+fgets fputs 'text'
+coreset ''
+cofullname 'name'
+each=: 3
+TAB =. 9 { a.
+assert=: {{ y }}
+define=: 3
+monad=: 4
+x monad y
+LF_mine_
+f=: 3 : 0
+  LF=. 10
+  y=. x
+)
+Note=: 5

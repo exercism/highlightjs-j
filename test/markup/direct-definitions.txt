@@ -16,3 +16,5 @@ applied=: {{ y + 1 }} 3
 first=: {{ 0 { y }} {.@]
 x=: {{ x + y }}
 amend=: 1 (0)} y
+heads=: {{ {{. y }}
+tails=: {{: y

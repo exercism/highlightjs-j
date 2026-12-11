@@ -1,0 +1,15 @@
+'a b'=: 1 2
+'a  b '=. 1 2
+' a'  =: 1
+'`f g'=: +`-
+swap=: {{
+  'left right'=. y
+  right ; left
+}}
+pair=: 3 : 0
+  'p q'=. y
+  p + q
+)
+same=. 'a b' = y
+text=. 'not names!'
+text=: 'it''s' , 'a b'

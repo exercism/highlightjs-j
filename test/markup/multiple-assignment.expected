@@ -1,0 +1,15 @@
+<span class="hljs-punctuation">&#x27;</span><span class="hljs-variable">a</span> <span class="hljs-variable">b</span><span class="hljs-punctuation">&#x27;</span><span class="hljs-operator">=:</span> <span class="hljs-number">1</span> <span class="hljs-number">2</span>
+<span class="hljs-punctuation">&#x27;</span><span class="hljs-variable">a</span>  <span class="hljs-variable">b</span> <span class="hljs-punctuation">&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-number">1</span> <span class="hljs-number">2</span>
+<span class="hljs-punctuation">&#x27;</span> <span class="hljs-variable">a</span><span class="hljs-punctuation">&#x27;</span>  <span class="hljs-operator">=:</span> <span class="hljs-number">1</span>
+<span class="hljs-punctuation">&#x27;</span><span class="hljs-operator">`</span><span class="hljs-variable">f</span> <span class="hljs-variable">g</span><span class="hljs-punctuation">&#x27;</span><span class="hljs-operator">=:</span> <span class="hljs-built_in">+</span><span class="hljs-operator">`</span><span class="hljs-built_in">-</span>
+<span class="hljs-title function_">swap</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">{{</span>
+  <span class="hljs-punctuation">&#x27;</span><span class="hljs-variable">left</span> <span class="hljs-variable">right</span><span class="hljs-punctuation">&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">y</span>
+  right <span class="hljs-built_in">;</span> left
+<span class="hljs-keyword">}}</span>
+<span class="hljs-title function_">pair</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">3 : 0</span>
+  <span class="hljs-punctuation">&#x27;</span><span class="hljs-variable">p</span> <span class="hljs-variable">q</span><span class="hljs-punctuation">&#x27;</span><span class="hljs-operator">=.</span> <span class="hljs-variable language_">y</span>
+  p <span class="hljs-built_in">+</span> q
+<span class="hljs-keyword">)</span>
+same<span class="hljs-operator">=.</span> <span class="hljs-string">&#x27;a b&#x27;</span> <span class="hljs-built_in">=</span> y
+text<span class="hljs-operator">=.</span> <span class="hljs-string">&#x27;not names!&#x27;</span>
+text<span class="hljs-operator">=:</span> <span class="hljs-string">&#x27;it&#x27;&#x27;s&#x27;</span> <span class="hljs-built_in">,</span> <span class="hljs-string">&#x27;a b&#x27;</span>

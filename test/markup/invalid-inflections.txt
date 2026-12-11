@@ -1,0 +1,7 @@
+3 +:: 4
+3 +: 4
+{.. <.: ^:: ,:: ?: ... =.. =::
+abc. t: C:
+f=: {{ y +:. x }}
+NB. From older versions of J
+D. D: d. .. .:

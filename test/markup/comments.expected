@@ -8,3 +8,7 @@ Everything up to a line holding only ) is a comment,
 including &#x27;quotes&#x27;, NB. and ) inside a line.
 )</span>
 w<span class="hljs-operator">=:</span> <span class="hljs-number">2</span>
+<span class="hljs-comment">  Note &#x27;An indented note&#x27;
+text
+  )</span>
+w<span class="hljs-operator">=:</span> <span class="hljs-number">3</span>

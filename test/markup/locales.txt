@@ -1,0 +1,21 @@
+verb_loc_ y
+my_verb_loc_ y
+name_0_
+load__ 'script.ijs'
+echo_z_ y
+verb__obj y
+my_verb__my_obj y
+c__b__a
+x_loc_=: 3
+x__obj =. 3
+f_z_=: {{ y }}
+my_f_z_ =: 3 : 0
+  x__y + y_base_
+)
+f__=: monad define
+  y
+)
+f__obj=: verb def 'y'
+f__b__a=: {{ y }}
+my_func=: {{ y }}
+plain_name + trailing_

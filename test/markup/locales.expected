@@ -1,0 +1,21 @@
+verb<span class="hljs-symbol">_loc_</span> y
+my_verb<span class="hljs-symbol">_loc_</span> y
+name<span class="hljs-symbol">_0_</span>
+load<span class="hljs-symbol">__</span> <span class="hljs-string">&#x27;script.ijs&#x27;</span>
+echo<span class="hljs-symbol">_z_</span> y
+verb<span class="hljs-variable">__obj</span> y
+my_verb<span class="hljs-variable">__my_obj</span> y
+c<span class="hljs-variable">__b__a</span>
+x<span class="hljs-symbol">_loc_</span><span class="hljs-operator">=:</span> <span class="hljs-number">3</span>
+x<span class="hljs-variable">__obj</span> <span class="hljs-operator">=.</span> <span class="hljs-number">3</span>
+<span class="hljs-title function_">f</span><span class="hljs-symbol">_z_</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">{{</span> <span class="hljs-variable language_">y</span> <span class="hljs-keyword">}}</span>
+<span class="hljs-title function_">my_f</span><span class="hljs-symbol">_z_</span> <span class="hljs-operator">=:</span> <span class="hljs-keyword">3 : 0</span>
+  x<span class="hljs-variable">__y</span> <span class="hljs-built_in">+</span> y<span class="hljs-symbol">_base_</span>
+<span class="hljs-keyword">)</span>
+<span class="hljs-title function_">f</span><span class="hljs-symbol">__</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">monad define</span>
+  <span class="hljs-variable language_">y</span>
+<span class="hljs-keyword">)</span>
+<span class="hljs-title function_">f</span><span class="hljs-variable">__obj</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">verb def</span> <span class="hljs-string">&#x27;y&#x27;</span>
+<span class="hljs-title function_">f</span><span class="hljs-variable">__b__a</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">{{</span> <span class="hljs-variable language_">y</span> <span class="hljs-keyword">}}</span>
+<span class="hljs-title function_">my_func</span><span class="hljs-operator">=:</span> <span class="hljs-keyword">{{</span> <span class="hljs-variable language_">y</span> <span class="hljs-keyword">}}</span>
+plain_name <span class="hljs-built_in">+</span> trailing_

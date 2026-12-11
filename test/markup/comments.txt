@@ -8,3 +8,7 @@ Everything up to a line holding only ) is a comment,
 including 'quotes', NB. and ) inside a line.
 )
 w=: 2
+  Note 'An indented note'
+text
+  )
+w=: 3
